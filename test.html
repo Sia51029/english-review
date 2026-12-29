@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'self'; img-src data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#fcfdfa">
+<meta name="test-book" content="options-32">
+<title>英语测试 · 选项速记</title>
+<style>:root{--bg:#f4f6f2;--ink:#182e2e;--dim:#5e726e;--border:#dae5de;--green:#116655;--dark:#0b5142;--wash:#e5f4ec;--bad:#a93b2d;--pink:#fff0eb;--en:Cambria,Georgia,"Times New Roman",serif;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC","Noto Sans SC",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-width:300px;background:var(--bg);color:var(--ink);font:15px/1.5 var(--ui);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0;line-height:1.4;touch-action:manipulation;transition:background-color .13s,border-color .13s;-webkit-tap-highlight-color:rgba(17,102,85,.07)}
+button:disabled{cursor:default;opacity:1;-webkit-text-fill-color:currentColor}
+button:focus-visible{outline:3px solid #c38113;outline-offset:3px}
+p,h1,h2,h3{margin:0}
+h1{font-size:20px;font-weight:720;letter-spacing:.02em}
+h2{font-size:17px}
+.wrap{width:min(920px,93%);margin:auto}
+.ico{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:3}
+.top,.brand,.modes,.types,nav,.toolbar,.stats,.tools,.controls,.cardfoot,.finish,.finish>div,footer,.bankhead,.subhead,.gapline,.dialoghead,.dialogfoot{display:flex;align-items:center}
+.top,.types,.toolbar,.controls,.cardfoot,.finish,footer,.bankhead,.subhead,.gapline,.dialoghead{justify-content:space-between}
+.top{min-height:76px;gap:9px}
+.brand{gap:11px;white-space:nowrap}
+.brand span{margin-left:3px;padding-left:16px;border-left:1px solid var(--border);font-size:15px;color:var(--dim)}
+.modes{background:#f1f5f1;border:1px solid #e0e9e3;border-radius:14px;padding:3px;gap:2px}
+.modes button{min-height:38px;white-space:nowrap;padding:6px 17px;font-weight:580;font-size:14px;color:var(--dim);border-radius:10px}
+.modes [aria-pressed=true]{background:var(--green);color:#fff;box-shadow:0 2px 3px #0b49301c}
+.modes .ico{width:17px;height:17px}
+nav{gap:clamp(18px,4vw,44px)}
+.tab{min-height:52px;position:relative;padding:0 3px 5px;gap:8px;font-weight:550;font-size:16px;white-space:nowrap;color:var(--dim)}
+.tab[aria-pressed=true]{color:var(--green);font-weight:700}
+.tab[aria-pressed=true]:after{content:"";height:3px;border-radius:6px;background:var(--green);position:absolute;inset:auto 0 -1px}
+.tab span{font-size:12px;font-weight:650;min-width:22px;padding:1px 6px;line-height:1.6;background:#edf2ef;border-radius:7px;font-variant-numeric:tabular-nums}
+.tab[aria-pressed=true] span{background:#ddf1e5}
+.flat{color:var(--dim);min-height:40px;font-weight:540;padding:5px 10px;border-radius:9px;white-space:nowrap;font-size:14px;gap:6px}
+.flat[aria-pressed=true]{background:var(--wash);color:var(--green)}
+#wrong{padding-inline:10px;margin-right:-6px}
+#wrong.has{color:var(--bad);background:#fff1ea}
+#wrong b{font-size:14px}
+.toolbar{gap:8px;min-height:69px;font-size:14px}
+.stats{gap:13px;color:var(--dim);font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.stats b{font-size:17px;font-weight:680}
+.stats strong{font-size:16px;color:var(--ink)}
+.stats i{height:13px;width:1px;display:block;background:#ccd9d1}
+.tools{gap:4px}
+.tools .flat:last-child{padding-right:0}
+.positive{color:var(--green)}
+.negative{color:var(--bad)}
+.sheet,.finish{border:1px solid var(--border);border-radius:19px;background:#fff;box-shadow:0 2px 3px #1a433607,0 6px 19px #24443704}
+.choices{padding:24px 29px}
+.rail{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:23px;align-items:center}
+.dot{font-size:15px;width:38px;height:37px;border-radius:10px;color:#536860;background:#f2f5f2;font-weight:560;border:1px solid transparent;font-variant-numeric:tabular-nums}
+.dot.ok{background:#dff4e7;color:#11634e}
+.dot.bad{background:#ffe9e4;color:var(--bad)}
+.dot.now{background:var(--green);color:white;font-weight:700}
+.dot.now.ok,.dot.now.bad{outline:2px solid currentColor;outline-offset:2px}
+.dot.now.bad{background:var(--bad);outline-color:#ffd5cd}
+.dot.now.ok{outline-color:#b1ddca}
+.options{display:grid;gap:12px}
+.opt,.sentence{text-align:left;justify-content:flex-start;overflow-wrap:anywhere;width:100%}
+.opt{padding:15px 19px;gap:17px;min-height:73px;border:1.5px solid var(--border);border-radius:14px;background:#fff;font:22px/1.42 var(--en)}
+.letter,.number{font:650 16px/1 var(--ui);width:36px;height:36px;flex:none;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:#f0f4f1;color:#405d56;font-variant-numeric:tabular-nums}
+.opt .copy{flex:1;min-width:0}
+.opt.ok{color:#075b43;background:#e5f6ec;border-color:#62ae90;font-weight:600}
+.ok .letter,.keyanswer .letter{color:white;background:var(--green)}
+.opt.bad{color:var(--bad);border-color:#e5a091;background:#fff2ee}
+.bad .letter{color:#fff;background:var(--bad)}
+.mark{display:flex;align-items:center}
+.mark .ico{width:22px;height:22px;stroke-width:2.6}
+.controls{margin-top:22px;gap:8px}
+.primary,.secondary,.back{min-height:47px;padding:10px 20px;border-radius:11px;font-weight:590;font-size:15px;white-space:nowrap}
+.primary{background:var(--green);color:white;min-width:135px;gap:12px}
+.secondary,.back{color:#345049;border:1px solid #d5e3da;background:white}
+.back:disabled{color:#94a49d;background:#f8faf8;border-color:#ecf1ec}
+.result,.gapline>span{display:inline-flex;align-items:center;gap:5px;font-weight:650;white-space:nowrap}
+.cardfoot{color:var(--dim);padding:7px 3px 11px;font-size:14px}
+.cardfoot .flat{margin-right:-9px}
+.toggle{display:inline-block;width:32px;height:19px;border-radius:12px;background:#b2c1b9;position:relative}
+.toggle:before{content:"";position:absolute;left:3px;top:3px;width:13px;height:13px;background:#fff;box-shadow:0 1px 3px #18332829;border-radius:50%}
+[aria-checked=true] .toggle{background:var(--green)}
+[aria-checked=true] .toggle:before{left:16px}
+.finish{margin:12px 0 16px;padding:18px 22px;gap:12px;flex-wrap:wrap}
+.finish>div{gap:12px}
+.finish strong{font-size:19px}
+.finish span{color:var(--dim)}
+footer{border-top:1px solid var(--border);font-size:13px;color:#64766e;padding:16px 2px max(24px,env(safe-area-inset-bottom))}
+.stem{margin:-2px 0 20px;font:25px/1.5 var(--en)}
+.target{color:var(--dark);text-decoration:underline;text-decoration-color:#60b49a;text-underline-offset:4px}
+.zh{display:block;color:#526862;font:normal 15px/1.55 var(--ui);margin-top:4px}
+
+.bank{padding:14px 19px 17px;background:#ecf4ee;border-color:#d6e5db}
+.bankhead{padding:1px 0 11px;gap:8px}
+.bankhead h2,.subhead h2{white-space:nowrap}
+.bankhead h2 span{color:#55746a;font-size:13px;font-weight:520;margin-left:5px}
+.bankhead>span,.subhead>span{font:14px/1.5 var(--ui);color:var(--dim)}
+.bankhead>span b{color:var(--green);margin-left:3px}
+.banklist{display:grid;gap:6px}
+.gapstrip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-bottom:10px}
+.slot{min-height:36px;max-width:100%;font-size:14px;border-radius:9px;border:1px solid #d1e4d7;color:#536e65;gap:9px;background:#f8fbf8}
+.slot b{font-size:13px}
+.slot.on{color:white;background:var(--green);border-color:var(--green)}
+.slot.hit{background:#d8eee1;color:var(--dark);font-weight:640}
+.slot.miss{background:#ffede7;color:#9e3327;border-color:#edbeb4;font-weight:610}
+.sentence{display:flex;align-items:center;gap:12px;padding:8px 13px;min-height:47px;border-radius:10px;border:1px solid #d7e5dc;background:white;font:19px/1.35 var(--en)}
+.sentence .letter,.number{background:#e5f2ec;color:var(--green);font-size:14px;width:30px;height:29px;border-radius:7px}
+.usedrow{background:#e2f0e7;border-color:#c1dacb}
+.used{font:13px/1.5 var(--ui);color:var(--green);white-space:nowrap;margin-left:auto}
+.subhead{margin:22px 0 12px}
+.stack{display:grid;gap:13px}
+.passage,.learn-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:19px 22px;overflow-wrap:anywhere}
+.passage.current{border-color:#7ebaa5;box-shadow:inset 3px 0 var(--green)}
+.passage .number,.learn-card .number{margin-top:2px}
+.current .number{background:var(--green);color:#fff}
+.para{font:21px/1.56 var(--en)}
+.hole{margin:2px 4px;padding:0 13px;min-height:37px;min-width:104px;vertical-align:middle;gap:10px;color:var(--green);border-radius:8px;background:#edf7f1;border:1px dashed #6eac94;border-bottom:2px solid var(--green);font:600 15px/1.45 var(--ui)}
+.hole .ico{height:15px;width:15px}
+.answer{color:#075940;background:#d7f4e3;font-weight:bold;padding:1px .13em;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.answer b{vertical-align:2px;border-radius:5px;background:var(--green);color:white;padding:2px 5px;font:650 13px/1.5 var(--ui)}
+.quick{display:flex;gap:9px;margin-top:13px}
+.key{flex:1;max-width:65px;min-height:43px;border-radius:10px;background:#fafcfb;color:#225c50;font-weight:620;border:1px solid #c7dcd1}
+.gapline{margin:6px 0 -5px;gap:12px;font-size:14px}
+.home{text-align:center;margin:22px auto}
+.keyanswer{display:flex;align-items:baseline;gap:13px;font:600 21px/1.5 var(--en);color:#065e49}
+.keyanswer .letter{font-size:15px;height:30px;width:30px;border-radius:7px}
+.learn-card .para+.keyanswer,.learn-card .zh+.keyanswer{margin-top:10px}
+.learn-card .para+.keyanswer{font-family:var(--en)}
+.learn-card .keyanswer>span:nth-child(2){background:#e0f5e9;border-radius:5px;padding:1px 5px}
+.learn-card .keyanswer .zh{display:inline;margin-left:9px}
+dialog{background:white;color:var(--ink);border:none;border-radius:20px;padding:0 20px 20px;width:min(690px,94vw);max-height:88vh;max-height:88dvh;overscroll-behavior:contain;box-shadow:0 20px 100px #17393330}
+dialog::backdrop{background:#11262170}
+.dialoghead{padding:12px 0;background:white;position:sticky;top:0}
+.close{width:38px;height:38px;border-radius:10px;background:var(--bg)}
+.dialogfoot{justify-content:flex-end;gap:10px;margin-top:20px}
+dialog:not(:has(.banklist)){max-width:430px}
+body:has(dialog[open]){overflow:hidden}
+@media(hover:hover){
+ .opt:enabled:hover,button.sentence:hover,.key:hover,.secondary:hover,.back:enabled:hover{background:#f3faf6;border-color:#74b8a1}
+ .flat:enabled:hover,.dot:not(.now):not(.ok):not(.bad):hover{background:#e5efe9;color:var(--green)}
+ .primary:hover{background:#084f41}
+}
+@media(max-width:820px){
+ .choices{padding:20px 22px}
+ .rail{gap:7px;margin-bottom:19px}
+ .dot{width:36px;height:36px}
+ .opt{font-size:21px;padding:13px 15px;min-height:66px;gap:13px}
+ .tools{gap:0}
+ .toolbar{min-height:61px}
+ .para,.keyanswer{font-size:20px}
+ .stem{font-size:23px}
+ .sentence{font-size:18px}
+}
+@media(max-width:700px){
+ .rail{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
+ .rail:has(.dot:nth-child(13)){grid-template-columns:repeat(15,minmax(0,1fr))}
+ .dot{width:100%;height:33px;font-size:13px;border-radius:8px}
+ .stats{gap:8px}
+ .tools .flat{font-size:13px;padding:6px}
+ .tools .ico{width:16px;height:16px}
+ .passage,.learn-card{padding:15px 16px;gap:10px}
+ .subhead>span,.bankhead>span{font-size:13px}
+}
+@media(max-width:560px){
+ .brand span{display:none}
+ .gapstrip{gap:4px;margin-bottom:8px}
+ .slot,.slot b{font-size:12px;gap:4px;letter-spacing:-.02em}
+ .top{min-height:64px}
+ .brand{gap:7px}.brand>svg{height:29px;width:29px}
+ h1{font-size:17px}
+ h2,.stats strong{font-size:15px}
+ .modes{border-radius:12px}
+ .modes button{min-height:34px;font-size:13px;padding:6px 10px;border-radius:9px}
+ .modes .ico{display:none}
+ .tab{font-size:14px;min-height:45px;padding:0 1px 3px;gap:5px}
+ .tab span{min-width:17px;font-size:11px;padding:1px 4px}
+ nav{gap:14px}
+ #wrong{margin-right:0;padding:4px 5px;gap:4px;min-height:34px}
+ #wrong .ico{height:15px;width:15px}
+ .flat,#wrong b{font-size:13px}
+ .toolbar{min-height:54px;flex-wrap:wrap;column-gap:5px;row-gap:0;padding:4px 0}
+ .tools{margin-left:auto}
+ .tools .flat{min-height:38px;padding-inline:6px;gap:4px}
+ .tools .ico{height:15px;width:15px}
+ .stats{font-size:13px;gap:6px;min-height:32px}
+ .stats b{font-size:14px}
+ .sheet{border-radius:15px}
+ .choices{padding:14px}
+ .rail,.rail:has(.dot:nth-child(13)){display:flex;flex-wrap:nowrap;gap:4px;margin-bottom:15px}
+ .rail:has(.dot:nth-child(13)){display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+ .dot{max-width:40px;height:30px;font-size:12px;border:0;min-width:0;border-radius:6px}
+ .dot.now:is(.ok,.bad){outline-offset:0}
+ .options{gap:10px}
+ .opt{font-size:19px;line-height:1.37;padding:12px 11px;gap:11px;min-height:62px;border-radius:12px}
+ .letter{font-size:14px;width:30px;height:30px;border-radius:8px}
+ .stem{font-size:21px;margin:1px 0 14px}
+ .mark .ico{width:17px;height:17px}
+ .controls{margin-top:17px}
+ .back,.primary,.secondary{min-height:44px;padding:8px 13px;font-size:14px;gap:5px}
+ .primary{min-width:99px}
+ .result{font-size:13px;gap:3px}
+ .cardfoot{font-size:13px;padding:4px 0 9px}
+ .finish{padding:15px}
+ .finish>div{gap:7px}
+ .finish strong{font-size:17px}
+ .bank{padding:12px 10px}
+ .bankhead{padding:0 1px 9px}
+ .bankhead h2 span{font-size:12px;margin:0}
+ .bankhead>span,.subhead>span{font-size:12px}
+ .sentence{min-height:43px;padding:8px;gap:8px;font-size:17px;line-height:1.29}
+ .sentence .letter,.number{font-size:13px;width:25px;height:25px;border-radius:6px}
+ .subhead{margin:17px 0 10px}
+ .passage,.learn-card{padding:14px;display:block}
+ .passage .number{float:left;margin:2px 9px 2px 0}
+ .learn-card{display:grid;gap:8px}
+ .para,.keyanswer{font-size:19px;line-height:1.48}
+ .keyanswer{gap:9px}
+ .keyanswer .letter{font-size:13px;width:25px;height:25px}
+ .quick{gap:5px;margin-top:11px}
+ .quick .key{border-radius:8px}
+ .hole{padding:0 9px;font-size:14px;min-width:85px;min-height:35px}
+ dialog{padding:0 12px 13px}
+ footer{font-size:12px;gap:5px}
+}
+@media(max-width:440px){
+ .tools .flat .ico{display:none}
+ .tools .flat{padding-inline:5px}
+ .stats i{display:none}
+}
+@media(max-width:374px){
+ .brand>svg{width:26px;height:26px}
+ h1{font-size:16px}
+ nav{gap:11px}
+ .tab span,#wrong .ico{display:none}
+ .modes button{padding:6px 8px}
+ .controls{gap:4px}
+ .back,.primary{min-width:0;padding:8px 12px}
+ .controls .ico{display:none}
+ .choices{padding:12px}
+ .opt{padding:10px 9px;gap:8px}
+ .tools .flat{font-size:12px}
+ .stats{font-size:12px}
+ .bankhead h2 span{display:none}
+ .mark{display:none}
+}
+@media(max-height:620px){header{position:static}.top{min-height:60px}.toolbar{min-height:50px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}</style>
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <div class="brand"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#126153"/><path d="M6.5 9c4.3-.8 7.6.1 10.4 2v16c-2.9-2.2-6-3.1-10.4-2.3zm23 0c-4.3-.8-7.6.1-10.4 2v16c2.9-2.2 6-3.1 10.4-2.3z" fill="#fff"/><path d="M23 7.3h4.3v10l-2.15-1.4L23 17.3z" fill="#f2bc55"/></svg>
+   <h1>英语测试</h1><span>选项速记</span>
+  </div>
+  <div class="modes" role="group" aria-label="学习方式">
+   <button data-act="mode" data-value="quiz"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h8M8 11l3 3 10-10"/></svg>点选练习</button>
+   <button data-act="mode" data-value="learn"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>背答案</button>
+  </div>
+ </div>
+ <div class="wrap types">
+  <nav aria-label="题型" id="tabs"></nav>
+  <button id="wrong" class="flat" data-act="wrong"></button>
+ </div>
+</header>
+<main class="wrap" id="main"></main>
+<footer class="wrap"><span id="save"></span><span id="offline"></span></footer>
+<div class="sr" role="status" aria-live="polite" id="status"></div>
+<dialog id="dialog" aria-labelledby="dlgTitle"></dialog>
+<noscript>请启用浏览器的 JavaScript 来使用点选练习。</noscript>
+<script id="deck" type="application/json">{"R":[{"n":1,"opts":["a widely accepted belief.","something surprising.","a wholly resisted opinion.","something still in debate."],"ans":"D"},{"n":2,"opts":["By enquiring about volunteers' attitudes toward funny titles.","By asking participants to divide those titles into seven ranks.","By matching the papers' scores with the volunteers' likes.","By digitalizing the citations into various scores of humor."],"ans":"B"},{"n":3,"opts":["Including a joke in an essay is by no means a good attempt.","Self-citation doesn't serve as a good standard for the research.","Articles with fewer self-citations tend to be unimportant to the authors.","Scientists should stop their self-citations to guarantee academic fairness."],"ans":"C"},{"n":4,"opts":["One Cites Himself: A Rise To Fame.","Funny Or Serious: It Serves Your Choice.","Are You Joking: Funny Titles Are Good.","Joking Paper Titles: Fewer Citations Or More."],"ans":"D"},{"n":5,"opts":["A child who has a large vocabulary.","A child who is good at building Lego blocks.","A child who has an easy time learning how to multiply.","A child who quickly fits into academic learning process."],"ans":"B"},{"n":6,"opts":["It suited me well to take college-track courses.","Intelligence can be interpreted by various abilities.","Spelling ability in a standardized test is of great value.","A high I.Q. makes no sense in realizing my full potential."],"ans":"B"},{"n":7,"opts":["To introduce a new topic.","To clarify a concept.","To recommend the book.","To support his opinion."],"ans":"B"},{"n":8,"opts":["Change Your Cognitive Value.","Develop Your Academic Ability.","Appreciate Your Multiple Intelligences.","Explore the Theory of Multiple Intelligences."],"ans":"C"},{"n":9,"opts":["It cannot fly high.","It has unique appearance.","Its song is highly appreciated.","Its situation has attracted great attention."],"ans":"D"},{"n":10,"opts":["Unexpected fires.","Frequent fires.","Lack of habitat.","Global warming."],"ans":"A"},{"n":11,"opts":["Its importance in ecosystem.","Its appreciation for top story.","Its preference for low habitat.","Its influence on small animals."],"ans":"C"},{"n":12,"opts":["Their decline is likely to slowdown.","Their numbers will increase rapidly.","They may save the entire ecosystem.","They will disappear with one more fire."],"ans":"A"}],"G":[{"n":1,"before":"At the start of your career, it can feel like a Catch-22 situation: You can't get hired without experience, but you can't get experience without being hired. ","after":" Luck certainly plays a part and personal connections can be hugely valuable, but what else can you do?","ans":"D"},{"n":2,"before":"Target realistic roles. If you don't have relevant experience in your chosen field, you'll have to apply for roles right at the bottom of the ladder and work your way up—","after":" They can both be character building and a great way to develop a knowledge of the role. That will give you a head start as you work your way up through the organization.","ans":"F"},{"n":3,"before":"Emphasize the skills you do have. Don't get hung up on the experience you don't have. ","after":" Soft skills such as communication and team working are highly valued by all sorts of employers. If you lack experience in your chosen field, then it's important to acknowledge that, but use it as an opportunity to demonstrate your passion for the role and your motivation to learn.","ans":"G"},{"n":4,"before":"","after":" Some industries are so competitive that even to get an entry-level position, you might have to consider working for free. Volunteering and internships are excellent opportunities to gain first-hand knowledge of a job and build useful contacts that could lead to a paid position.","ans":"A"},{"n":5,"before":"Stay busy and resilient. Trying to find a job with little or no experience isn't easy, and yet it's something everyone has gone through. ","after":" However, by volunteering, participating in community activities, being social and getting out in the world, opportunities will present themselves and you will find the right role for you.","ans":"E"}],"V":[{"n":1,"opts":["influence","analysis","initiative","barrier"],"ans":"A","en":"Social media has a huge impact on teenagers' values.","target":"impact","cn":"社交媒体对青少年的价值观有着巨大影响。","meanings":["影响","分析","倡议；主动性","障碍"]},{"n":2,"opts":["shorten","delay","extend","limit"],"ans":"C","en":"Regular exercise can prolong life expectancy.","target":"prolong","cn":"经常锻炼能够延长预期寿命。","meanings":["缩短","推迟；延迟","延长","限制"]},{"n":3,"opts":["decisive","apparent","dominant","indirect"],"ans":"A","en":"The evidence is not conclusive enough to settle the debate.","target":"conclusive","cn":"这些证据还不足以定论，无法平息这场争论。","meanings":["决定性的；确凿的","明显的；表面上的","占主导地位的","间接的"]},{"n":4,"opts":["trapping","generating","spinning","following"],"ans":"D","en":"Scientists have been tracking the migration of these birds for years.","target":"tracking","cn":"多年来，科学家一直在追踪这些鸟类的迁徙。","meanings":["捕捉；困住","产生；生成","旋转","跟随；追踪"]},{"n":5,"opts":["confirm","ignore","welcome","expect"],"ans":"B","en":"We cannot discount the possibility of an economic downturn.","target":"discount","cn":"我们不能排除经济衰退的可能性。","meanings":["证实；确认","忽视","欢迎；乐于接受","期待；预料"]},{"n":6,"opts":["worsened","eased","caused","prolonged"],"ans":"B","en":"Heavy rains alleviated the drought conditions in the region.","target":"alleviated","cn":"大雨缓解了该地区的干旱状况。","meanings":["使恶化","缓解；减轻","引起；导致","延长"]},{"n":7,"opts":["solve","raise","record","review"],"ans":"A","en":"It is unlikely that this policy will fully address the existing problems.","target":"address","cn":"这项政策不太可能彻底解决现存问题。","meanings":["解决","提出；提高","记录","回顾；审查"]},{"n":8,"opts":["presents","alarms","boosts","hides"],"ans":"A","en":"Officials claim that the chemical leak accident poses no real danger to residents.","target":"poses","cn":"官员声称，这起化学品泄漏事故不会对居民构成真正的危险。","meanings":["呈现；造成","使惊恐；警告","提高；促进","隐藏"]},{"n":9,"opts":["valuable","flawless","justifiable","measurable"],"ans":"C","en":"These arguments were valid a hundred years ago and they still hold true today.","target":"valid","cn":"这些论点在一百年前是成立的，今天仍然如此。","meanings":["有价值的","完美无缺的","合理的；有正当理由的","可测量的"]},{"n":10,"opts":["observe","ignore","discuss","revise"],"ans":"B","en":"Some factors disregard the rules for the sake of costs.","target":"disregard","cn":"一些因素/方面为了降低成本而不顾规则。","meanings":["遵守；观察","忽视","讨论","修改；修订"]},{"n":11,"opts":["doubt","conclusion","definition","agreement"],"ans":"D","en":"There is still no general consensus on whether global warming is real.","target":"consensus","cn":"关于全球变暖是否真实存在，目前仍未达成普遍共识。","meanings":["怀疑","结论","定义","一致意见；协议"]},{"n":12,"opts":["describes","criticizes","praises","predicts"],"ans":"A","en":"The novel depicts life in a small industrial town.","target":"depicts","cn":"这部小说描绘了一座小型工业城镇的生活。","meanings":["描述；描绘","批评","赞扬","预测"]},{"n":13,"opts":["increase","ease","cure","cause"],"ans":"B","en":"The drugs did nothing to alleviate her suffering.","target":"alleviate","cn":"这些药物丝毫没有减轻她的痛苦。","meanings":["增加","缓解；减轻","治愈","引起；导致"]},{"n":14,"opts":["admitted","said something was not true","regretted","described"],"ans":"B","en":"The suspect denied having attacked a policeman.","target":"denied","cn":"嫌疑人否认袭击过一名警察。","meanings":["承认","表示某事不是真的；否认","后悔；遗憾","描述"]},{"n":15,"opts":["Denied","hid","showed","caused"],"ans":"C","en":"The workers manifested their dissatisfaction in a series of strikes.","target":"manifested","cn":"工人们通过一系列罢工表达了他们的不满。","meanings":["否认","隐藏","展示；表明","引起；导致"]}],"bank":["Look for work experience.","Seek jobs with no experience needed.","How does an employer decide on whom to interview?","So, what is the key to getting jobs with no experience?","It's all too easy to take the rejection personally and quit.","There's certainly no shame in targeting entry-level and junior roles.","Instead, focus your application on the skills that make you a great fit for the role."]}</script>
+<script>(() => {
+'use strict';
+const $=id=>document.getElementById(id);
+const D=JSON.parse($('deck').textContent);
+const kinds=['R','G','V'], names={R:'阅读理解',G:'七选五',V:'词汇选择'};
+const key='english.test.options32.v1';
+const esc=s=>String(s).replace(/[<>&"']/g,x=>'&#'+x.charCodeAt(0)+';');
+const code=i=>'ABCDEFG'[i], idx=l=>'ABCDEFG'.indexOf(l), num=i=>String(i).padStart(2,'0');
+const paths={
+ right:'M4 12h16m-7-7 7 7-7 7',left:'M20 12H4m7-7-7 7 7 7',
+ check:'m4 12 5 5L20 6',cross:'m6 6 12 12M6 18 18 6',
+ mix:'M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2.5 0 3.4-2.2 4.1-3.2M14 9c1-2 2.6-3 4-3h3m-4-4 4 4-4 4',
+ list:'M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1',
+ repeat:'M3 4v6h6m-6 0a9 9 0 1 1 1 7',
+ flag:'M5 21V4m0 1c6-5 9 4 16-1v10c-7 5-10-4-16 1',
+ down:'m6 9 6 6 6-6',up:'m6 15 6-6 6 6',edit:'m4 15-1 6 6-1L21 8l-5-5ZM13 6l5 5',
+ lang:'M3 5h12M9 3v2m3 0c-1 6-4 9-9 12M5 9c1 3 4 5 7 6m0 6 5-12 5 12m-8-4h6'
+};
+function icon(name){return '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="'+paths[name]+'"/></svg>'}
+function btn(act,label,cls='',value='',extra=''){
+ return '<button type="button" class="'+cls+'" data-act="'+act+'" data-value="'+esc(value)+'" '+extra+'>'+label+'</button>';
+}
+function mix(ids){
+ const a=ids.slice();
+ for(let i=a.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [a[j],a[i]]=[a[i],a[j]];
+ }
+ if(a.length>1&&a[0]===ids[0])a.push(a.shift());
+ return a;
+}
+function natural(k){return D[k].map(q=>q.n)}
+function fresh(k,ordered=k==='G'){
+ const seq=natural(k),order=ordered?seq:mix(seq);
+ return {order,ordered,at:order[0],answers:{},redo:null};
+}
+function sound(k,g){
+ const ids=natural(k),valid=x=>ids.includes(x);
+ return g&&Array.isArray(g.order)&&g.order.length===ids.length&&ids.every(i=>g.order.includes(i))&&
+   valid(g.at)&&g.answers&&(!g.redo||(Array.isArray(g.redo.ids)&&g.redo.ids.length&&g.redo.ids.every(valid)&&g.redo.answers&&valid(g.redo.at)));
+}
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}
+let k=kinds.includes(saved.k)?saved.k:'R', learn=saved.learn===true, cn=saved.cn===true, auto=saved.auto===true;
+let groups=Object.fromEntries(kinds.map(t=>[t,sound(t,saved.groups?.[t])?saved.groups[t]:fresh(t)]));
+let timer,choosing=0,saveOK=true;
+const group=()=>groups[k],active=()=>!learn&&group().redo||group();
+const ids=()=>active().ids||active().order, data=n=>D[k][n-1];
+const correct=n=>active().answers[n]===data(n).ans;
+const done=()=>ids().filter(n=>active().answers[n]);
+const remaining=()=>ids().filter(n=>!active().answers[n]);
+const errors=()=>group().order.filter(n=>group().answers[n]&&group().answers[n]!==data(n).ans);
+function announce(s){$('status').textContent=s}
+function persist(){
+ try{localStorage.setItem(key,JSON.stringify({k,groups,learn,cn,auto}))}catch{saveOK=false}
+ $('save').textContent=saveOK?'进度保存在本机浏览器':'本次仅保留当前页面的进度';
+}
+const target=q=>esc(q.en).replace(esc(q.target),'<strong class="target">'+esc(q.target)+'</strong>');
+function currentAnswer(q){return (q.opts||D.bank)[idx(q.ans)]}
+function tabBar(){
+ $('tabs').innerHTML=kinds.map(t=>btn('tab',names[t]+'<span>'+D[t].length+'</span>','tab',t,'aria-pressed="'+(t===k)+'"')).join('');
+ const redo=!!group().redo&&!learn,wrong=errors().length;
+ $('wrong').innerHTML=redo?icon('left')+'全部题':icon('flag')+'错题 <b>'+wrong+'</b>';
+ $('wrong').setAttribute('aria-label',redo?'退出错题重练':'重练本题型的 '+wrong+' 道错题');
+ $('wrong').disabled=!wrong&&!redo;
+ $('wrong').classList.toggle('has',!!(redo||wrong));
+ document.querySelectorAll('[data-act=mode]').forEach(el=>el.setAttribute('aria-pressed',String((el.dataset.value==='learn')===learn)));
+}
+function toolbar(){
+ const redo=group().redo&&!learn;
+ const list=ids(),answered=done(),ok=answered.filter(correct).length;
+ let seq=group().ordered,tools='';
+ if(k==='V')tools+=btn('cn',icon('lang')+(cn?'隐藏中文':'看中文'),'flat','','aria-pressed="'+cn+'"');
+ if(!redo)tools+=btn('order',icon(seq?'mix':'list')+(seq?'打乱题序':'原题顺序'),'flat');
+ if(!learn)tools+=btn('reset',icon('repeat')+'重练','flat');
+ const count=learn?'<strong>答案速记</strong><span class="totals">共 '+list.length+(k==='G'?' 空':' 题')+'</span>':
+    (redo?'<strong>错题重练</strong>':'')+'<span>已答 <b>'+answered.length+'</b> / '+list.length+'</span><i></i><span class="positive">答对 <b>'+ok+'</b></span>';
+ return '<div class="toolbar"><div class="stats">'+count+'</div><div class="tools">'+tools+'</div></div>';
+}
+function navigatorRow(){
+ const now=active().at;
+ return '<div class="rail" role="group" aria-label="按练习顺序跳转">'+ids().map((n,i)=>{
+   const has=active().answers[n],label=has?(correct(n)?'答对':'答错'):'未答';
+   return btn('jump',i+1,'dot '+(has?(correct(n)?'ok':'bad'):'')+(now===n?' now':''),n,
+     'aria-label="第 '+(i+1)+' 题，'+label+'" '+(now===n?'aria-current="step"':''));
+ }).join('')+'</div>';
+}
+function bubble(l){return '<span class="letter" aria-hidden="true">'+l+'</span>'}
+function choiceCard(){
+ const a=active(),q=data(a.at),ans=a.answers[q.n],seq=ids(),i=seq.indexOf(q.n),last=i===seq.length-1;
+ const title=k==='V'?'<div class="stem"><p lang="en">'+target(q)+'</p>'+(cn?'<p class="zh">'+esc(q.cn)+'</p>':'')+'</div>':'';
+ const opts=q.opts.map((s,j)=>{
+   const l=code(j),status=!ans?'':l===q.ans?'ok':l===ans?'bad':'';
+   return btn('pick',bubble(l)+'<span class="copy"><span lang="en">'+esc(s)+'</span>'+
+    (cn&&k==='V'?'<span class="zh">'+esc(q.meanings[j])+'</span>':'')+'</span>'+
+    (status?'<span class="mark">'+icon(status==='ok'?'check':'cross')+'</span>':''),
+    'opt '+status,l,'aria-label="'+l+'. '+esc(s)+(status==='ok'?'，正确答案':status==='bad'?'，回答错误':'')+'" '+(ans?'disabled':''));
+ }).join('');
+ const tag=ans?'<div class="result '+(correct(q.n)?'positive':'negative')+'">'+
+   (correct(q.n)?icon('check')+'答对了':'正确答案 '+q.ans)+'</div>':'';
+ const next=!last?'下一题':remaining().length?'去未答':'查看结果';
+ return '<section class="sheet choices" aria-label="'+names[k]+'，第 '+(i+1)+' 题">'+
+  navigatorRow()+title+'<div class="options">'+opts+'</div>'+
+  '<div class="controls">'+btn('prev',icon('left')+'上一题','back','',i?'':'disabled')+tag+
+  btn('next',next+icon('right'),'primary')+'</div></section>'+
+  '<div class="cardfoot"><span>原题 '+num(q.n)+'</span>'+
+  btn('auto','<span class="toggle"></span>自动下一题','flat','','role="switch" aria-checked="'+auto+'"')+'</div>'+
+  (remaining().length===0?roundEnd():'');
+}
+function roundEnd(){
+ const good=done().filter(correct).length,n=ids().length,wrong=errors().length;
+ return '<section class="finish"><div><strong>'+(good===n?'全部答对':'本轮已完成')+'</strong><span>答对 '+good+' / '+n+'</span></div><div>'+
+ (wrong?btn('retry',icon('repeat')+'重练错题','secondary'):'')+
+ (group().redo?btn('wrong','返回全部','primary'):btn('again','再练一轮','primary'))+'</div></section>';
+}
+
+function bankList(where){
+ const interactive=where==='dialog'||!learn&&remaining().length>0;
+ return '<div class="banklist" lang="en">'+D.bank.map((s,i)=>{
+   const l=code(i),used=learn?[]:done().filter(n=>data(n).ans===l);
+   const word=bubble(l)+'<span>'+esc(s)+'</span>'+(used.length?'<span class="used" lang="zh-CN">第 '+used[0]+' 空</span>':'');
+   const cls='sentence'+(used.length?' usedrow':'');
+   return interactive?btn(where==='dialog'?'selectgap':'bank',word,cls,l,'aria-label="'+l+'. '+esc(s)+'"'):
+     '<div class="'+cls+'">'+word+'</div>';
+ }).join('')+'</div>';
+}
+function bankPanel(){
+ const next=remaining().length?active().at:0;
+ const strip=learn?'':'<div class="gapstrip" role="group" aria-label="选择要填的空">'+ids().map(n=>{
+   const picked=active().answers[n],answer=data(n).ans;
+   const text=picked?(picked===answer?answer+' ✓':picked+'→'+answer):'—';
+   return btn('focusgap','<b>'+n+'</b>'+text,'slot '+(picked?(picked===answer?'hit':'miss'):n===next?'on':''),n,
+     'aria-label="第 '+n+' 空，'+(picked?'已选 '+picked+'，正确答案 '+answer:'切换到此空')+'" aria-pressed="'+(next===n)+'"');
+ }).join('')+'</div>';
+ return '<section class="sheet bank" id="bank"><div class="bankhead"><h2>候选句 <span>7 选 5</span></h2>'+
+ (learn?'':next?'<span>点选句子，填入<b>第 '+next+' 空</b></span>':'<span class="positive">已完成本轮</span>')+
+ '</div>'+strip+bankList('main')+'</section>';
+}
+function insert(q){
+ return '<mark class="answer"><b lang="en">'+q.ans+'</b> '+esc(currentAnswer(q))+'</mark>';
+}
+function gapCard(n){
+ const q=data(n),ans=learn?null:active().answers[n],open=learn||!!ans,hot=!open&&n===active().at;
+ const body=esc(q.before)+(open?insert(q):btn('gap','第 '+n+' 空 '+icon('down'),'hole',n,'lang="zh-CN" aria-haspopup="dialog"'))+esc(q.after);
+ const controls=learn?'':ans?'<div class="gapline"><span class="'+(correct(n)?'positive':'negative')+'">'+
+   (correct(n)?icon('check')+'答对了':'选了 '+ans+'，正确答案 '+q.ans)+'</span>'+btn('undo','重选','flat',n)+'</div>':
+   '<div class="quick" role="group" aria-label="第 '+n+' 空">'+D.bank.map((s,i)=>btn('letter',code(i),'key',code(i),'data-gap="'+n+'" aria-label="第 '+n+' 空选 '+code(i)+'"')).join('')+'</div>';
+ return '<article class="sheet passage'+(hot?' current':'')+'" id="gap-'+n+'" data-id="'+n+'"><div class="number">'+num(n)+'</div><div><p lang="en" class="para">'+body+'</p>'+controls+'</div></article>';
+}
+function gapList(){
+ return bankPanel()+'<div class="subhead"><h2>'+(learn?'完整句子':'选择填空')+'</h2>'+
+  (learn?'':'<span>点空格看选项，也可以直接选字母</span>')+'</div><div class="stack">'+
+  ids().map(gapCard).join('')+'</div>'+(!learn&&!remaining().length?roundEnd():'')+
+  '<div class="home">'+btn('home',icon('up')+'回到候选句','secondary')+'</div>';
+}
+function answerList(){
+ return '<div class="stack answers">'+ids().map(n=>{
+   const q=data(n),stem=k==='V'?'<p class="para" lang="en">'+target(q)+'</p>'+(cn?'<p class="zh">'+esc(q.cn)+'</p>':''):'';
+   const meaning=k==='V'&&cn?'<span class="zh">'+esc(q.meanings[idx(q.ans)])+'</span>':'';
+   return '<article class="sheet learn-card"><span class="number">'+num(n)+'</span><div>'+stem+
+     '<p class="keyanswer" lang="en">'+bubble(q.ans)+'<span>'+esc(currentAnswer(q))+meaning+'</span></p></div></article>';
+ }).join('')+'</div><div class="home">'+btn('home',icon('up')+'回到开头','secondary')+'</div>';
+}
+function draw(top=false,anchor=''){
+ clearTimeout(timer);
+ const old=anchor?$(anchor)?.getBoundingClientRect().top:null;
+ tabBar();
+ $('main').innerHTML=toolbar()+(k==='G'?gapList():learn?answerList():choiceCard());
+ persist();
+ if(top)window.scrollTo(0,0);
+ else if(old!=null&&$(anchor))window.scrollBy(0,$(anchor).getBoundingClientRect().top-old);
+}
+function nextBlank(from){
+ const order=ids(),i=order.indexOf(from);
+ return order.slice(i+1).concat(order.slice(0,i+1)).find(n=>!active().answers[n]);
+}
+function setAnswer(n,l,anchor=''){
+ if(learn||!ids().includes(n)||active().answers[n]||idx(l)<0||idx(l)>=(k==='G'?7:4))return;
+ active().answers[n]=l;
+ group().answers[n]=l;
+ if(k==='G')active().at=nextBlank(n)||n;
+ draw(false,anchor);
+ announce((k==='G'?'第 '+n+' 空，':'')+(correct(n)?'答对了':'正确答案 '+data(n).ans)+'，'+currentAnswer(data(n)));
+ if(k!=='G'&&auto&&remaining().length){
+   timer=setTimeout(()=>{active().at=nextBlank(n)||n;draw(true)},correct(n)?850:1900);
+ }
+}
+function showDialog(title,content){
+ const box=$('dialog');
+ box.innerHTML='<div class="dialoghead"><h2 id="dlgTitle">'+title+'</h2>'+btn('dismiss',icon('cross'),'close','','aria-label="关闭"')+'</div>'+content;
+ if(!box.open)box.showModal();
+ box.scrollTop=0;
+}
+function startRetry(){
+ const miss=errors();
+ if(!miss.length)return;
+ learn=false;
+ group().redo={ids:miss,at:miss[0],answers:{}};
+ draw(true);
+}
+function begin(){
+ if(group().redo){startRetry();if(!errors().length){group().redo=null;draw(true)}return}
+ const ordered=group().ordered;
+ const prev=group().order;
+ groups[k]=fresh(k,ordered);
+ if(!ordered&&prev[0]===group().order[0])group().order=mix(prev);
+ group().at=group().order[0];
+ draw(true);
+}
+function go(n){
+ if(!ids().includes(n))return;
+ active().at=n;draw(true);
+}
+function next(){
+ const now=active().at,list=ids(),i=list.indexOf(now);
+ if(i<list.length-1)go(list[i+1]);
+ else if(remaining().length)go(nextBlank(now));
+ else document.querySelector('.finish')?.scrollIntoView({block:'nearest'});
+}
+function action(act,v,b){
+ clearTimeout(timer);
+ const g=group(),a=active(),dlg=$('dialog');
+ switch(act){
+  case 'tab':k=v;draw(true);break;
+  case 'mode':learn=v==='learn';draw(true);break;
+  case 'order':
+    g.ordered=!g.ordered;
+    g.order=g.ordered?natural(k):mix(g.order);
+    g.at=g.order.find(n=>!g.answers[n])||g.order[0];
+    draw(true);break;
+  case 'cn':cn=!cn;draw();break;
+  case 'auto':auto=!auto;draw();break;
+  case 'wrong':
+    if(g.redo&&!learn){g.redo=null;draw(true)}
+    else startRetry();
+    break;
+  case 'retry':startRetry();break;
+  case 'pick':setAnswer(a.at,v);break;
+  case 'prev':go(ids()[ids().indexOf(a.at)-1]);break;
+  case 'next':next();break;
+  case 'jump':go(+v);break;
+  case 'bank':setAnswer(a.at,v,'bank');break;
+  case 'focusgap':
+    if(a.answers[v])$('gap-'+v).scrollIntoView({block:'center'});
+    else {a.at=+v;draw(false,'bank');}
+    break;
+  case 'letter':setAnswer(+b.dataset.gap,v,'gap-'+b.dataset.gap);break;
+  case 'gap':
+    choosing=+v;
+    a.at=choosing;
+    draw(false,'gap-'+v);
+    showDialog('第 '+v+' 空',bankList('dialog'));
+    break;
+  case 'selectgap':
+    dlg.close();setAnswer(choosing,v,'gap-'+choosing);break;
+  case 'undo':
+    delete a.answers[v];a.at=+v;
+    draw(false,'gap-'+v);
+    break;
+  case 'home':window.scrollTo(0,0);break;
+  case 'reset':
+    if(!done().length){begin();break}
+    showDialog('重新练习'+(g.redo?'错题':names[k])+'？','<p>只重置这组练习，其他题型的进度保留。</p><div class="dialogfoot">'+btn('dismiss','取消','secondary')+btn('again','重新开始','primary')+'</div>');
+    break;
+  case 'dismiss':dlg.close();break;
+  case 'again':if(dlg.open)dlg.close();begin();break;
+ }
+}
+$('dialog').addEventListener('close',e=>{if(!e.target.open)e.target.replaceChildren()});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-act]');
+ if(b&&!b.disabled)action(b.dataset.act,b.dataset.value,b);
+});
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||learn)return;
+ const letter=e.key.toUpperCase(),d=$('dialog');
+ if(d.open){
+   if(d.querySelector('.banklist')&&/^[A-G]$/.test(letter))action('selectgap',letter);
+   return;
+ }
+ if(k==='G'){
+   if(/^[A-G]$/.test(letter))action('bank',letter);
+   return;
+ }
+ if(/^[A-D]$/.test(letter))action('pick',letter);
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();action(e.key==='ArrowLeft'?'prev':'next')}
+});
+window.addEventListener('pagehide',()=>clearTimeout(timer));
+draw();
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='127.0.0.1')){
+ const hint=$('offline');
+ const showOffline=()=>{if(navigator.serviceWorker.controller?.scriptURL.endsWith('/test-offline.js'))hint.textContent=navigator.onLine?'可离线使用':'离线练习中'};
+ navigator.serviceWorker.addEventListener('controllerchange',showOffline);
+ window.addEventListener('offline',showOffline);window.addEventListener('online',showOffline);
+ navigator.serviceWorker.register('./test-offline.js',{scope:'./test.html',updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(showOffline).catch(()=>{hint.textContent='本次需联网打开'});
+}
+})();</script>
+</body>
+</html>
