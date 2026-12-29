@@ -5,14 +5,16 @@ const home=new URL('index.html',base).href;
 const typing=new URL('fill.html',base).href;
 const former=new URL('write.html',base).href;
 const reading=new URL('read.html',base).href;
-const routes=new Map([[base,home],[home,home],[typing,typing],[former,typing],[reading,reading]]);
+const review=new URL('review.html',base).href;
+const routes=new Map([[base,home],[home,home],[typing,typing],[former,typing],[reading,reading],[review,reading]]);
 const expected=new Map([[home,'data-mode="choice"'],[typing,'data-mode="write"'],[reading,'data-mode="read"']]);
 async function refresh(url) {
-  const r=await fetch(url,{cache:'no-cache',credentials:'omit'});
+  const r=await fetch(url===reading?review:url,{cache:'no-cache',credentials:'omit'});
   if(!r.ok||r.redirected||!(r.headers.get('Content-Type')||'').includes('text/html'))throw Error('No exercise page');
   const html=await r.clone().text();
   if(!html.includes('id="deck"')||!html.includes('id="practice"')||
      !html.includes(expected.get(url))||!html.includes('背诵版')||
+     (url===reading&&!html.includes('id="zh-targets"'))||
      (url===typing&&!html.includes('referenceBank(q,p,r)')))throw Error('Incomplete page');
   await (await caches.open(version)).put(url,r);
 }
