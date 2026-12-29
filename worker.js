@@ -1,21 +1,23 @@
 'use strict';
 const base=self.registration.scope;
-const version='unit-study-82-'+base+'-v3';
+const version='unit-study-82-'+base+'-v4';
 const home=new URL('index.html',base).href;
 const typing=new URL('fill.html',base).href;
 const former=new URL('write.html',base).href;
-const routes=new Map([[base,home],[home,home],[typing,typing],[former,typing]]);
+const reading=new URL('read.html',base).href;
+const routes=new Map([[base,home],[home,home],[typing,typing],[former,typing],[reading,reading]]);
+const expected=new Map([[home,'data-mode="choice"'],[typing,'data-mode="write"'],[reading,'data-mode="read"']]);
 async function refresh(url) {
   const r=await fetch(url,{cache:'no-cache',credentials:'omit'});
   if(!r.ok||r.redirected||!(r.headers.get('Content-Type')||'').includes('text/html'))throw Error('No exercise page');
   const html=await r.clone().text();
   if(!html.includes('id="deck"')||!html.includes('id="practice"')||
-     !html.includes(url===typing?'data-mode="write"':'data-mode="choice"')||
-     !html.includes(url===typing?'referenceBank(q,p,r)':'./fill.html'))throw Error('Incomplete page');
+     !html.includes(expected.get(url))||!html.includes('背诵版')||
+     (url===typing&&!html.includes('referenceBank(q,p,r)')))throw Error('Incomplete page');
   await (await caches.open(version)).put(url,r);
 }
 self.addEventListener('install',event=>{
-  event.waitUntil(Promise.all([refresh(home),refresh(typing)]).then(()=>self.skipWaiting()));
+  event.waitUntil(Promise.all([refresh(home),refresh(typing),refresh(reading)]).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',event=>{
   event.waitUntil(self.clients.claim());

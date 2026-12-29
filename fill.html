@@ -229,6 +229,20 @@ body[data-mode="write"] .footrow .primary{min-height:44px}
  #actions .btn,#actions .quiet{gap:3px;padding-inline:4px}
  #actions .ico{display:none}
 }
+@media(min-width:691px) and (max-width:1024px){
+ .top{gap:8px}
+ .versions a,.versions span{padding-inline:9px;gap:5px}
+ .unitcap{display:none}
+}
+@media(min-width:691px) and (max-width:790px){
+ #actions .ico{display:none}
+ #actions .btn,#actions .quiet{padding-inline:9px}
+ #actions{gap:3px}
+ .versions a,.versions span{padding-inline:8px}
+}
+@media(max-width:371px){
+ .versions a,.versions span{padding-inline:4px;gap:4px}
+}
 
 </style>
 </head>
@@ -238,7 +252,7 @@ body[data-mode="write"] .footrow .primary{min-height:44px}
   <div class="brand"><svg aria-hidden="true" width="39" height="39" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#12665a"/><path d="M7.5 11.3C11 10 16 11 20 14c4-3 9-4 12.5-2.7v17C28 27 24 28 20 31c-4-3-8-4-12.5-2.7Z" fill="#f6ffed"/><path d="M20 14v17" fill="none" stroke="#12665a" stroke-width="2"/><path d="M23 8.8 29 7v13l-3-1.5-3 3Z" fill="#f3bc50"/></svg>
    <h1>英语复习室</h1><span class="unitcap">第一至第四单元</span>
   </div>
-  <div class="versions" role="group" aria-label="切换练习版本，进度分别保存"><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h8M8 11l3 3 10-10"/></svg>点选版</a><span aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 15-1 6 6-1L21 8l-5-5ZM13.5 5.5l5 5M13 21h8"/></svg>输入版</span></div>
+  <div class="versions" role="group" aria-label="切换练习版本，进度分别保存"><a data-version="choice" href="./"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h8M8 11l3 3 10-10"/></svg>点选版</a><span aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 15-1 6 6-1L21 8l-5-5ZM13.5 5.5l5 5M13 21h8"/></svg>输入版</span><a data-version="read" href="./read.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 5 3 2.5 4.5V19C5 17.5 9 17.5 12 19.5C15 17.5 19 17.5 21.5 19V4.5C19 3 15 3 12 5ZM12 5V19.5"/></svg>背诵版</a></div>
   <div id="actions" class="row"></div>
  </div>
  <nav class="wrap" id="tabs" aria-label="按题型切换"></nav>
@@ -342,6 +356,8 @@ let chinese=false, clue=false;
 function resetTemp(){chinese=clue=false}
 function announce(s){$('live').textContent=s}
 function drawHeader(){
+ const reader=document.querySelector('a[data-version="read"]');
+ reader.hash=state.k;
  const i=totalWrong(), a=kinds.reduce((acc,k)=>acc+counts(state.groups[k]).done,0);
  $('actions').innerHTML=btn('shuffle','重新打乱','quiet','shuffle')+btn('wrong','错题本 <span class="pill '+(i?'err':'')+'">'+i+'</span>','btn','bookmark');
  $('tabs').innerHTML=kinds.map(k=>btn('tab',names[k]+'<span class="pill">'+ids(k).length+'</span>','tab','',asValue(k)+' aria-pressed="'+(state.k===k)+'"')).join('')+
@@ -643,9 +659,10 @@ draw();
   async function status(){
     try{
       const base=new URL('./',location.href).href;
-      const cache=await caches.open('unit-study-82-'+base+'-v3');
-      if(await cache.match(new URL('fill.html',base).href)&&await cache.match(new URL('index.html',base).href)){
-        label.textContent=navigator.onLine?'已保存离线副本，两版都能离线练习':'当前离线，两版都能正常练习';
+      const cache=await caches.open('unit-study-82-'+base+'-v4');
+      const pages=await Promise.all(['fill.html','index.html','read.html'].map(name=>cache.match(new URL(name,base).href)));
+      if(pages.every(Boolean)){
+        label.textContent=navigator.onLine?'已保存离线副本，三版都能离线使用':'当前离线，三版都能正常使用';
       }
     }catch{}
   }
