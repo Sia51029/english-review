@@ -161,7 +161,66 @@ body{font-size:1rem}
  .cardhead .ico{display:none}.top{gap:4px}#actions{gap:3px}
  .qtext{font-size:1.1875rem}
 }
-#offline{color:#11685a;font-size:13px;line-height:1.8}#saved{display:flex}footer{align-items:flex-start}#book-header{position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #183e3705}
+#offline{color:#11685a;font-size:13px;line-height:1.8}#saved{display:flex}footer{align-items:flex-start}#book-header .top{grid-template-columns:1fr auto 1fr;gap:12px}
+#book-header #actions{gap:6px}
+#book-header #actions .btn{padding-inline:12px;font-size:14px;min-height:42px}
+#book-header #mix{padding-inline:8px;font-size:14px;min-height:42px}
+#book-header #recall{color:white;background:#11685a;border-color:#11685a}
+#book-header #recall[aria-pressed=true]{background:#e7f5ed;color:#0b5549;border-color:#add2c1}
+#book-header #language[aria-pressed=true]{color:var(--green);background:var(--mint)}
+.read-card.recall-card{padding:15px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.recall-card .read-number{margin-top:5px}
+.recall-card .reveal{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;min-height:43px;gap:16px;border-radius:8px;-webkit-tap-highlight-color:rgba(17,104,90,.06)}
+.recall-part+.recall-part{margin-top:10px;border-top:1px solid #e2ebe5;padding-top:10px}
+.recall-meaning,.recall-translation .prompt-text{display:block;font-size:17px;font-weight:700;line-height:1.5;color:#154c43}
+.recall-card .translated{display:block;margin-top:4px;font-size:16px;color:#314f4b;line-height:1.72}
+.peek{display:inline-flex;align-items:center;gap:6px;color:#146657;background:#f0f7f3;border:1px solid #c4ded1;border-radius:9px;font-size:14px;font-weight:550;min-height:39px;flex:none;justify-content:center;padding:8px 12px}
+.peek .ico{width:16px;height:16px}
+.reveal[aria-expanded=true] .peek{color:#576c65;background:white}
+.recall-card .solution[hidden]{display:none}
+.solution{border-top:1px solid #e0eae3;padding-top:13px;margin:13px 0 0;cursor:pointer;touch-action:manipulation}
+.solution .english{margin:5px 0 0}
+.recall-translation .solution{margin-top:4px;padding:0;border:0}
+.recall-translation .english{margin:0 0 6px}
+@media(min-width:841px) and (max-width:1110px){
+ #book-header .top{grid-template-columns:1fr auto auto}
+ #book-header .unitcap{display:none}
+ #book-header .versions a,#book-header .versions span{padding-inline:9px}
+ #book-header #actions .btn{padding-inline:9px}
+}
+@media(max-width:840px){
+ #book-header .top{grid-template-columns:1fr auto;gap:7px;padding:10px 0 6px}
+ #book-header .versions{grid-row:2;grid-column:1/-1}
+ #book-header .versions a,#book-header .versions span{flex:1}
+ #book-header #actions .btn{padding-inline:11px}
+}
+@media(max-width:610px){
+ #book-header #actions .btn,#book-header #mix{padding-inline:8px;font-size:13px;min-height:38px}
+ #book-header #actions{gap:4px}
+ .read-card.recall-card{padding:12px 14px;gap:9px}
+ .recall-card .reveal{gap:10px}
+ .recall-card .translated,.recall-meaning,.recall-translation .prompt-text{font-size:15px}
+ .recall-card .peek{padding:6px 9px;font-size:13px;min-height:37px}
+ .recall-card .peek .ico{display:none}
+ .recall-card .read-number{margin-top:1px}
+}
+@media(max-width:480px){
+ #book-header #mix span{display:none}
+ #book-header #mix .ico{display:block;width:17px;height:17px}
+ #book-header #mix{padding:4px;width:29px}
+ #book-header .brand{gap:5px}
+ #book-header .brand h1{font-size:16px}
+ #book-header .brand>svg{width:26px;height:26px}
+ #book-header .top{gap:6px 3px}
+}
+@media(max-width:365px){
+ #book-header .brand>svg{display:none}
+ #book-header #actions .btn{padding-inline:6px}
+ #book-header #actions #mix{width:27px}
+ .recall-card .reveal{gap:6px}
+}
+
+#book-header{position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #183e3705}
 #read-layout{display:grid;grid-template-columns:minmax(0,1fr) 237px;gap:22px;align-items:start;padding:21px 0 16px}
 #quick{position:sticky;top:147px;padding:18px}
 #quick .numbers{margin:17px 0}
@@ -331,6 +390,8 @@ let saved={};
 try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}
 const forced=location.hash.slice(1);
 const state={k:types.includes(forced)?forced:types.includes(saved.k)?saved.k:'W',cn:saved.cn!==false,order:{}};
+state.recall=location.pathname.endsWith('/recall.html')||saved.recall===true;
+if(state.recall)state.cn=true;
 for(const k of types){
  const all=ids(k),old=saved.order?.[k];
  state.order[k]=Array.isArray(old)&&old.length===all.length&&all.every(id=>old.includes(id))?old:mix(all);
@@ -366,8 +427,32 @@ function cueCard(q,i){
  return '<article class="card read-card cue-card" data-qid="'+q.id+'" id="item-'+q.id+'">'+
   '<span class="read-number">'+pad(i+1)+'</span><dl>'+pairs+'</dl></article>';
 }
+const peekIcon=icon('M2 12S6 5 12 5s10 7 10 7-4 7-10 7S2 12 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0');
+const hideIcon=icon('m3 3 18 18M9 5.6A10 10 0 0 1 12 5c6 0 10 7 10 7s-1 2-3 3.8M6 6.6C3.5 8.6 2 12 2 12s4 7 10 7a10 10 0 0 0 4.9-1.3M10 10a3 3 0 0 0 4 4');
+function fold(id,prompt,answer){
+ return '<div class="recall-part"><button type="button" class="reveal" data-reveal="'+id+'" aria-expanded="false" aria-controls="solution-'+id+'">'+
+   '<span class="prompt-text">'+prompt+'</span><span class="peek">'+peekIcon+'看英文</span></button>'+
+   '<div id="solution-'+id+'" class="solution" hidden>'+answer+'</div></div>';
+}
+function recallCard(q,i){
+ const pair=q.k==='T';
+ let inside;
+ if(pair){
+   inside=q.cues.map((cue,n)=>fold(q.id+'-'+n,esc(cue),
+      '<p class="english" lang="en"><mark class="filled">'+esc(q.ans[n])+'</mark></p>')).join('');
+ }else{
+   const phrase='<span class="recall-meaning">'+esc(q.meaning)+'</span>'+
+     '<span class="translated">'+alignedChinese(q)+'</span>';
+   const original='<p class="read-key" lang="en"><span class="base-word">'+esc(q.base||q.word)+'</span>'+
+     (q.k==='S'?'<span class="equal">≈</span><mark class="filled">'+esc(q.ans[0])+'</mark>':'')+'</p>';
+   inside=fold(q.id,phrase,original+'<p class="english" lang="en">'+complete(q)+'</p>');
+ }
+ return '<article class="card read-card recall-card'+(pair?' recall-translation':'')+'" data-qid="'+q.id+'" id="item-'+q.id+'">'+
+   '<span class="read-number">'+pad(i+1)+'</span><div class="recall-body">'+inside+'</div></article>';
+}
 function line(id,i){
  const q=items[id];
+ if(state.recall)return recallCard(q,i);
  if(q.k==='T')return cueCard(q,i);
  return '<article class="card read-card" data-qid="'+q.id+'" id="item-'+q.id+'">'+
  '<div class="read-meta"><span class="read-number">'+pad(i+1)+'</span><div class="read-key">'+heading(q)+'</div>'+
@@ -379,9 +464,11 @@ function line(id,i){
 function language(){
  document.body.classList.toggle('english-only',!state.cn);
  $('language').innerHTML=langIcon+(state.cn?'隐藏中文':'显示中文');
- $('language').setAttribute('aria-pressed',String(state.cn));
+ $('language').setAttribute('aria-pressed',String(!state.cn));
+ $('recall').innerHTML=(state.recall?peekIcon:hideIcon)+(state.recall?'显示全部英文':'隐藏英文答案');
+ $('recall').setAttribute('aria-pressed',String(state.recall));
 }
-function draw(){
+function draw(keep=false){
  const k=state.k, order=state.order[k];
  const next=types[(types.indexOf(k)+1)%types.length];
  $('tabs').innerHTML=types.map(t=>'<button class="tab" data-kind="'+t+'" aria-pressed="'+(t===k)+'">'+names[t]+'<span class="pill">'+state.order[t].length+'</span></button>').join('')+
@@ -391,7 +478,7 @@ function draw(){
  $('quick').innerHTML='<h2 class="sidehead">'+names[k]+' · '+order.length+' 题</h2><div class="numbers">'+
  order.map((id,i)=>'<button type="button" class="num" data-jump="'+id+'" aria-label="跳到第 '+(i+1)+' 题">'+(i+1)+'</button>').join('')+
  '</div><button class="btn" data-kind="'+next+'">继续背'+names[next]+'</button>';
- language();store();window.scrollTo(0,0);
+ language();store();if(!keep)window.scrollTo(0,0);
  updatePosition();
 }
 function updatePosition(){
@@ -405,9 +492,21 @@ function updatePosition(){
    link.setAttribute('aria-current','true');
  }
 }
-$('actions').innerHTML='<button type="button" class="quiet" id="mix">'+shuffleIcon+'重新打乱</button><button id="language" class="btn" type="button"></button>';
+$('actions').innerHTML='<button type="button" class="quiet" id="mix" aria-label="重新打乱">'+shuffleIcon+'<span>打乱</span></button><button id="language" class="btn" type="button"></button><button type="button" id="recall" class="btn"></button>';
 document.addEventListener('click',ev=>{
- const b=ev.target.closest('button');if(!b)return;
+ const b=ev.target.closest('button')||ev.target.closest('.recall-part')?.querySelector('.reveal');
+ if(!b)return;
+ if(b.dataset.reveal){
+   const panel=$(b.getAttribute('aria-controls')),open=panel.hidden;
+   panel.hidden=!open;
+   b.setAttribute('aria-expanded',String(open));
+   b.querySelector('.peek').innerHTML=open?hideIcon+'收起':peekIcon+'看英文';
+   if(open){
+     const bottom=panel.getBoundingClientRect().bottom,top=b.getBoundingClientRect().top;
+     if(bottom>innerHeight-14)window.scrollBy(0,Math.min(bottom-innerHeight+14,Math.max(0,top-$('book-header').getBoundingClientRect().bottom-12)));
+   }
+   updatePosition();return;
+ }
  if(b.dataset.kind){
    state.k=b.dataset.kind;
    if(location.hash)try{history.replaceState(null,'','#'+state.k)}catch{}
@@ -420,11 +519,14 @@ document.addEventListener('click',ev=>{
  }
  if(b.id==='up'){window.scrollTo(0,0);return}
  if(b.id==='mix'){state.order[state.k]=mix(state.order[state.k]);draw();return}
- if(b.id==='language'){
+ if(b.id==='language'||b.id==='recall'){
    const marker=Array.from(document.querySelectorAll('.read-card')).find(card=>card.getBoundingClientRect().bottom>$('book-header').getBoundingClientRect().bottom+14);
    const old=marker?.getBoundingClientRect().top;
-   state.cn=!state.cn;language();store();
-   if(marker)window.scrollBy(0,marker.getBoundingClientRect().top-old);
+   if(b.id==='recall'){state.recall=!state.recall;state.cn=true}
+   else{state.cn=!state.cn;state.recall=false}
+   draw(true);
+   if(marker)window.scrollBy(0,$(marker.id).getBoundingClientRect().top-old);
+   updatePosition();
  }
 });
 let queued=false;
@@ -439,7 +541,7 @@ draw();
   async function status(){
     try{
       const base=new URL('./',location.href).href;
-      const cache=await caches.open('unit-study-82-'+base+'-v4');
+      const cache=await caches.open('unit-study-82-'+base+'-v6');
       const pages=await Promise.all(['fill.html','index.html','read.html'].map(name=>cache.match(new URL(name,base).href)));
       if(pages.every(Boolean)){
         label.textContent=navigator.onLine?'已保存离线副本，三版都能离线使用':'当前离线，三版都能正常使用';

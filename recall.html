@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#12665a">
+<meta name="robots" content="noindex,nofollow">
+<title>英语复习室 · 背诵版 · 第一至第四单元</title>
+<style>:root{--bg:#f4f6f2;--ink:#192e30;--sub:#5b6d6d;--dim:#677978;--line:#dfe6e1;--green:#11685a;--deep:#10564c;--mint:#e6f5ed;--bad:#ac4330;--pink:#fff0ea;--mark:#95610b;--gold:#fff4d6;--round:17px;--panel:#fff;--latin:"Cambria","Georgia","Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC","Noto Sans SC",Arial,sans-serif;font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{border:0;margin:0;cursor:pointer;background:none;transition:background .12s,border-color .12s,color .12s,box-shadow .12s;display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.35;padding:0;touch-action:manipulation}
+button:disabled{cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d2901a;outline-offset:3px}
+h1,h2,h3,p{margin:0}a{color:var(--green)}
+.wrap{margin:auto;width:min(1200px,94%)}.row,.spread,.brand,.top,nav,.cardhead,.footrow,.legend,.brand{display:flex;align-items:center;gap:10px}.spread,.top,.cardhead,.footrow{justify-content:space-between}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.top{min-height:74px}.brand h1{font-weight:750;font-size:20px;letter-spacing:.025em}.brand{gap:12px}
+.unitcap{border-left:1px solid #d8e2dc;padding-left:15px;margin-left:4px;color:var(--sub);font-size:14px}
+.ico{width:17px;height:17px;flex-shrink:0;vertical-align:middle}.btn,.primary,.quiet,.chip,.textbtn{font-weight:550}
+.btn,.primary{border-radius:10px;min-height:39px;padding:8px 15px;white-space:nowrap}
+.btn{background:#fff;border:1px solid #d5dfd9}.primary{color:white;background:var(--green);border:1px solid var(--green)}
+.btn:disabled,.quiet:disabled{color:#95a29e;background:#f6f8f7}
+.quiet,.textbtn{color:var(--sub);font-size:13px;padding:7px;border-radius:7px;white-space:nowrap}.textbtn{color:var(--green)}
+#actions .quiet{font-size:14px;padding:9px 12px}
+#actions .btn{font-size:14px}.pill{font-size:12px;font-variant-numeric:tabular-nums;line-height:20px;min-width:23px;padding:0 6px;border-radius:7px;background:#eef2f0;color:var(--sub);font-weight:600}
+.pill.err{background:var(--pink);color:var(--bad)}
+nav{gap:34px;position:relative}
+.tab{position:relative;min-height:51px;font-size:15px;gap:9px;color:var(--sub);font-weight:550;padding:0 4px 5px}
+.tab[aria-pressed=true]{color:var(--green);font-weight:700}
+.tab[aria-pressed=true]:after{content:"";position:absolute;left:0;right:0;bottom:-1px;border-radius:5px 5px 0 0;height:3px;background:var(--green)}
+.tab[aria-pressed=true] .pill{background:#def2e9;color:var(--green)}
+.allcount{margin-left:auto;color:var(--sub);font-size:13px;font-variant-numeric:tabular-nums}.allcount b{color:var(--green)}
+#stage{display:grid;grid-template-columns:minmax(0,1fr) 261px;gap:22px;margin:23px 0 16px;align-items:start}
+#practice,#sidebar{min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--round);box-shadow:0 3px 8px #1a463706,0 1px 2px #1a463702}
+.bank{background:#e5efea;border:1px solid #d4e4db;border-radius:var(--round);padding:16px 21px 20px;margin-bottom:16px}
+.cardhead{margin-bottom:12px;min-height:30px;gap:5px}
+.cardhead h2,.sidehead{font-size:16px;line-height:1.4;font-weight:700;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.cardhead h2 .ico{color:var(--green);width:19px;height:19px}.bankdesc,.tiny{font-size:12px;color:var(--sub)}
+.bankdesc{font-size:13px;margin-left:4px}.bank .textbtn{font-size:12.5px;padding:5px 7px}.textbtn .ico{height:15px;width:15px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{font-family:"Segoe UI",Arial,sans-serif;min-height:35px;white-space:nowrap;flex:1 0 auto;padding:6px 13px;background:#ffffffed;color:#233c3b;border:1px solid #cbded6;border-radius:8px;font-size:15px;font-weight:500;box-shadow:0 1px 1px #1f453904}
+.tile:disabled{background:#f7fbf9;color:#63746c;border-color:#d8e5de;box-shadow:none}
+.tile.good,.opt.good{color:#074d3e;border-color:#249374;background:#cfefdf;box-shadow:inset 0 0 0 1px #249374}
+.tile.bad,.opt.bad{color:#923522;background:var(--pink);border-color:#c56953;box-shadow:inset 0 0 0 1px #c56953}
+.question{padding:20px 26px 18px;position:relative;overflow-wrap:anywhere}
+.qmeta{display:flex;align-items:center;gap:10px;min-height:30px;flex-wrap:wrap;color:var(--sub);font-size:13px}
+.curr{font-weight:700;color:var(--green);font-size:15px;font-variant-numeric:tabular-nums}.origin{border-left:1px solid #d8e2dc;padding-left:10px}
+.qtools{margin-left:auto;display:flex;gap:9px;flex-wrap:wrap;align-items:center}.qtools .quiet{padding:6px 4px}.qtools [aria-pressed=true]{color:var(--green)}
+.qtext{font:normal 23px/1.57 var(--latin);color:#152b30;letter-spacing:.001em;padding:17px 0 19px;white-space:pre-line}
+.qtext .focus{font-weight:700;color:var(--green);text-decoration:underline;text-decoration-skip-ink:none;text-underline-offset:5px;text-decoration-color:#9fcdbd}
+.blank{min-width:4.2em;display:inline-block;height:1.04em;line-height:1;background:linear-gradient(transparent 35%,#e9f6ef 35%);border-bottom:2px solid var(--green);vertical-align:baseline;margin:0 3px;color:transparent}
+.blank.short{min-width:2.9em}.insert{font-weight:700;color:var(--green);background:#ddf4e7;border-radius:4px;padding:0 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.cue{font:500 16px/1.6 "Microsoft YaHei","PingFang SC",sans-serif;color:var(--green)}
+.cn{color:var(--sub);font-size:14px;line-height:1.7;padding:0 0 14px}
+.footrow{border-top:1px solid #e6ece8;padding-top:15px;gap:9px;flex-wrap:wrap}.footrow .row{gap:9px}
+.footrow .primary{min-width:101px}.note{font-size:13px;color:var(--sub)}
+.optlist{display:flex;flex-direction:column;gap:10px;margin:0 0 20px}
+.opt{padding:13px 16px;gap:14px;border-radius:11px;background:#fff;border:1px solid #d9e4de;justify-content:flex-start;font-size:17px;text-align:left}
+.opt span.letter{display:grid;place-items:center;flex:none;width:29px;height:29px;background:#edf2f0;border-radius:7px;font-weight:650;font-size:14px;color:#435c58}
+.opt.good .letter{background:var(--green);color:white}.opt.bad .letter{background:var(--bad);color:white}
+.opt .optmean{font-size:14px;color:var(--sub);margin-left:auto}.opt .oent{overflow-wrap:anywhere}
+.feedback{padding:14px 17px;margin:0 0 15px;border-radius:11px;background:#edf7f1;color:var(--green);font-weight:600;font-size:14px;line-height:1.6}
+.feedback.no{background:var(--pink);color:var(--bad)}.feedback.neutral{background:#fbf4e1;color:#875d17}
+.feedback .row{gap:7px;flex-wrap:wrap}
+.feedback .ex{color:#334948;font-size:14px;line-height:1.75;margin-top:5px;font-weight:400;overflow-wrap:anywhere}
+.feedback .model{font-size:16px;color:#153c34;display:inline;font-weight:650}
+.feedback .sourceref{font-size:12px;font-weight:normal;line-height:1.6;color:var(--sub);margin-top:6px}
+.formrow{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.formrow label{color:var(--sub);white-space:nowrap}.formrow input,.formrow textarea{border:1px solid #cadad3;border-radius:10px;padding:12px 14px;width:100%;min-width:0;background:#fbfcfb;resize:vertical;font-size:16px;line-height:1.5}
+.formrow textarea:focus,.formrow input:focus{background:white;border-color:var(--green)}
+.formrow input::placeholder,.formrow textarea::placeholder{color:#7d8886;font:14px "Microsoft YaHei",sans-serif}
+.clue{margin:0 0 14px;color:var(--green);letter-spacing:.06em;font:500 17px/1.5 var(--latin);word-spacing:.35em;overflow-wrap:anywhere}
+.correction{margin-top:8px;display:flex;gap:7px;flex-wrap:wrap}.correction .btn{padding:6px 13px;font-size:13px;min-height:36px;color:var(--ink);background:#ffffffba}
+.sidebox{padding:20px}.sidebox .spread{margin-bottom:13px}.sidebox .spread .textbtn{padding:3px}
+.sidehead{font-size:15px}.fraction{font-size:13px;font-weight:500;color:var(--sub);font-variant-numeric:tabular-nums}
+.fraction strong{color:var(--green);font-size:17px}.track{border-radius:5px;height:6px;background:#edf1ee;overflow:hidden;display:flex}
+.track div{background:#298878;transition:width .2s}.track .neg{background:#ce7259}
+.legend{font-size:12px;justify-content:space-between;margin:13px 0 18px;color:var(--sub);gap:6px}
+.legend span{display:flex;align-items:center;gap:5px}
+.dot{display:inline-block;background:#dce5e1;height:8px;width:8px;border-radius:50%;flex-shrink:0}
+.dot.ok{background:#298878}.dot.no{background:#ce7259}
+.numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:8px 7px}
+.num{height:36px;border-radius:9px;background:#f3f6f4;border:1.5px solid transparent;font-family:"Segoe UI","Arial",sans-serif;font-size:14px;font-weight:550;font-variant-numeric:tabular-nums;position:relative}
+.num.good{background:var(--mint);color:var(--green)}.num.bad{background:var(--pink);color:var(--bad)}
+.num[aria-current=true]{color:white;background:var(--green);font-weight:700}
+.num[aria-current=true].bad{background:var(--bad)}
+.num.good[aria-current=true],.num.bad[aria-current=true]{box-shadow:0 0 0 2px white,0 0 0 3px #597870}
+.sidebuttons{padding-top:16px;border-top:1px solid var(--line);margin-top:17px;display:grid;gap:7px}.sidebuttons .btn{font-weight:550;font-size:13px}.sidebuttons .quiet{padding:6px}
+.sidehint{font-size:13px;color:var(--sub);line-height:1.8;margin:17px 5px}.sidehint b{display:block;color:#375853;margin:0 0 5px;font-size:13px}
+footer{display:flex;justify-content:space-between;align-items:center;padding:2px 0 24px;gap:10px;color:var(--dim);font-size:12px}#saved{display:flex;align-items:center;gap:6px}#saved .ico{height:14px;width:14px}
+#status:not([hidden]){margin-top:18px;margin-bottom:-7px;background:#f8ecd8;padding:10px 15px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;color:#74491b}
+dialog{max-width:min(570px,calc(100% - 28px));width:100%;max-height:85vh;padding:0;border:0;border-radius:19px;color:var(--ink);box-shadow:0 24px 80px #14282030}
+dialog::backdrop{background:#11282465;backdrop-filter:blur(2px)}
+#modalbody{padding:0 23px 23px}#modtitle{font-size:19px}.modhead{position:sticky;top:0;background:white;z-index:3;padding:19px 0 14px}
+.modnote{font-size:14px;line-height:1.75;color:var(--sub);margin-bottom:16px}
+.modoptions{display:flex;gap:10px;flex-direction:column}.modoptions button{min-height:45px}.listrow{display:flex;align-items:baseline;gap:11px;width:100%;padding:15px 8px;line-height:1.55;color:#253c3b;text-align:left;border-top:1px solid var(--line);justify-content:flex-start}
+.listrow b{flex:none;font-size:13px;color:var(--green)}.listrow span{font:17px/1.45 var(--latin);overflow-wrap:anywhere}
+.listrow .ico{margin-left:auto}.listrow .smallout{font:12px/1.6 "Microsoft YaHei",sans-serif;display:block;color:var(--dim);margin-top:6px}
+.groupbtn{width:100%;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:13px}.groupbtn .amount{color:var(--bad)}
+.groupbtn:disabled .amount,.groupbtn:disabled{color:var(--sub)}
+.summary{padding:32px 27px}.summary h2{font-size:22px;margin-bottom:12px}.summary p{font-size:15px;color:var(--sub);margin-bottom:19px}
+.summary .row{flex-wrap:wrap}.summary .stats{font-weight:600;font-size:17px;color:var(--green)}
+.sr{position:absolute;clip:rect(1px,1px,1px,1px);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+@media(hover:hover){
+ .tile:hover:not(:disabled),.opt:hover:not(:disabled){box-shadow:inset 0 0 0 1px #428b7d;background:#f8fffa;border-color:#428b7d;color:var(--deep)}
+ .btn:hover:not(:disabled),.listrow:hover,.groupbtn:hover:not(:disabled),.quiet:hover:not(:disabled){background:#f2f7f3;border-color:#b0cebe;color:var(--green)}
+ .num:hover:not([aria-current=true]){border-color:#81a99c}.textbtn:hover,.tab:hover{color:var(--deep)}
+ .primary:hover:not(:disabled){background:var(--deep)}
+}
+@media(min-width:1000px) and (max-height:820px){
+ .top{min-height:62px}.tab{min-height:45px}#stage{margin-top:16px;gap:18px}.bank{padding:10px 17px 15px;margin-bottom:13px}.tiles{gap:7px}.tile{min-height:32px;padding:5px 12px;font-size:14.5px}.cardhead{margin-bottom:9px}.question{padding:15px 22px 14px}.qtext{font-size:22px;padding:12px 0 15px}.footrow{padding-top:12px}
+}
+@media(max-width:1040px){
+ #stage{grid-template-columns:minmax(0,1fr) 229px;gap:14px}.sidebox{padding:15px}.tile{font-size:14px;padding:5px 9px}.bank{padding:13px 16px 16px}.numbers{gap:7px 5px}.num{height:34px}.legend{font-size:11.5px}
+ .qtext{font-size:21px}.question{padding:16px 21px}.sidehint{font-size:12.5px}.bankdesc{font-size:12px}
+}
+@media(max-width:870px){
+ #stage{display:block;margin-top:16px}#sidebar{margin-top:16px}.numbers{grid-template-columns:repeat(auto-fill,minmax(39px,1fr));gap:8px}.legend{justify-content:flex-start;gap:20px;font-size:13px;margin-bottom:14px}.sidebuttons{grid-template-columns:1fr 1fr}.sidehint{margin:13px 5px}.sidehint b{display:inline;margin-right:9px}.allcount,.keys{display:none}.top{min-height:64px}.tab{min-height:47px}.wrap{width:94%}nav{justify-content:space-between;gap:7px}
+}
+@media(max-width:610px){
+ .wrap{width:calc(100% - 24px)}.top{min-height:59px}.unitcap{display:none}.brand{gap:7px}.brand h1{font-size:17px}.brand svg{width:32px;height:32px}
+ #actions{gap:5px}#actions .quiet,#actions .btn{font-size:12.5px;gap:5px;padding:6px 7px;min-height:37px}.tab{font-size:13px;gap:4px;min-height:42px;padding:0 2px 5px;white-space:nowrap}.tab .pill{font-size:11px;padding:0 3px;line-height:18px;min-width:17px}
+ .bank{padding:9px 11px 13px;margin-bottom:12px}.bankdesc{margin:0;font-size:11.5px}.bank .row{gap:6px}.cardhead{min-height:29px;margin-bottom:7px}.cardhead h2{font-size:14px;gap:5px}.cardhead h2 .ico{width:16px}.bank .textbtn{font-size:12px;gap:4px;padding:5px 2px}.tiles{gap:6px}
+ .tile{font-size:13px;padding:6px 8px;min-height:34px;border-radius:7px}.question{padding:13px 15px}.qtext{font-size:20px;line-height:1.5;padding:12px 0 16px}.qmeta,.qtools .quiet{font-size:12px}.qmeta,.qtools{gap:6px}.curr{font-size:13px}.origin{padding-left:6px}.qtools .quiet{padding:5px 1px;gap:4px}.footrow{padding-top:12px;gap:8px}.btn,.primary{font-size:13px;padding:9px 11px;gap:4px}.footrow .primary{min-width:80px}.footrow .row{gap:6px}.quiet,.textbtn{font-size:12.5px;padding:7px 3px}.feedback{padding:12px;margin-bottom:12px}.feedback .ex{font-size:13.5px}
+ .opt{font-size:16px;gap:9px;padding:11px 12px;flex-wrap:wrap}.opt .optmean{font-size:13px}.opt .oent{max-width:calc(100% - 38px)}.summary{padding:20px}.summary h2{font-size:19px}.formrow{gap:5px;flex-wrap:wrap}.cue{font-size:15px}#stage{margin-top:12px}#status:not([hidden]){margin-bottom:10px;font-size:12px}#modalbody{padding:0 16px 16px}
+}
+@media(max-width:399px){
+ .brand h1{font-size:16px}.brand svg{width:28px;height:28px}#actions .quiet{padding:6px 4px}#actions .quiet .ico,.bankdesc .extra{display:none}
+ .tab .pill{display:none}.tab{font-size:13px}.bankdesc{font-size:11px}
+ .qtools .ico{display:none}.qtools .quiet{font-size:12px}.qmeta .origin{font-size:11px}.tile{font-size:12.5px;padding:6px}.footrow .btn,.footrow .primary{padding:8px}.footrow .btn .ico,.footrow .primary .ico{display:none}.qtext{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+body{font-size:1rem}
+.btn,.primary,.quiet,.textbtn,.tile,.sidebuttons .btn,.qtools .quiet,.tab,.bank .textbtn,.feedback .ex,.sidehint,.sidehint b,.feedback,.cn,.curr,.formrow label,.opt .optmean,.modnote,.correction .btn{font-size:.875rem}
+.tile{font-size:1rem}
+.btn,.primary,.quiet,.textbtn,.tile,.num,.opt{min-height:40px}
+.pill,.legend,.origin,.bankdesc,.tiny,.fraction,.sourceref,.allcount,.qmeta,.listrow b,.feedback .sourceref,footer{font-size:.8125rem}
+#actions .btn,#actions .quiet,.tab{font-size:.9375rem}
+@media (max-width:1040px){
+ .tile{font-size:.9375rem}.legend{font-size:.75rem}
+}
+@media (max-width:610px){
+ .qmeta,.qmeta .origin,.qtools .tiny,.bankdesc,.tiny,.tab .pill{font-size:.75rem}
+ #actions .btn,#actions .quiet,.tab,.tile{font-size:.875rem}
+ .bank{padding:8px 9px 11px}.tile{min-height:36px;padding:5px 8px}
+ .footrow .btn,.footrow .primary,.footrow .quiet,.opt,.num,.tab{min-height:44px}
+ .question{padding:13px 14px}.qtext{font-size:1.25rem}.qtools{gap:9px}
+ .footrow .row{max-width:100%;flex-wrap:wrap}
+ .num{height:41px;min-height:41px}
+ .formrow input,.formrow textarea{font-size:1rem}
+ footer{padding-bottom:max(22px,env(safe-area-inset-bottom))}
+}
+@media(max-width:385px){
+ #actions .btn,#actions .quiet,.tab,.qtools .quiet{font-size:.8125rem}.brand{gap:4px}
+ .bank .row{gap:3px}.bank .textbtn{font-size:.8125rem}
+ .cardhead .ico{display:none}.top{gap:4px}#actions{gap:3px}
+ .qtext{font-size:1.1875rem}
+}
+#offline{color:#11685a;font-size:13px;line-height:1.8}#saved{display:flex}footer{align-items:flex-start}#book-header .top{grid-template-columns:1fr auto 1fr;gap:12px}
+#book-header #actions{gap:6px}
+#book-header #actions .btn{padding-inline:12px;font-size:14px;min-height:42px}
+#book-header #mix{padding-inline:8px;font-size:14px;min-height:42px}
+#book-header #recall{color:white;background:#11685a;border-color:#11685a}
+#book-header #recall[aria-pressed=true]{background:#e7f5ed;color:#0b5549;border-color:#add2c1}
+#book-header #language[aria-pressed=true]{color:var(--green);background:var(--mint)}
+.read-card.recall-card{padding:15px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.recall-card .read-number{margin-top:5px}
+.recall-card .reveal{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;min-height:43px;gap:16px;border-radius:8px;-webkit-tap-highlight-color:rgba(17,104,90,.06)}
+.recall-part+.recall-part{margin-top:10px;border-top:1px solid #e2ebe5;padding-top:10px}
+.recall-meaning,.recall-translation .prompt-text{display:block;font-size:17px;font-weight:700;line-height:1.5;color:#154c43}
+.recall-card .translated{display:block;margin-top:4px;font-size:16px;color:#314f4b;line-height:1.72}
+.peek{display:inline-flex;align-items:center;gap:6px;color:#146657;background:#f0f7f3;border:1px solid #c4ded1;border-radius:9px;font-size:14px;font-weight:550;min-height:39px;flex:none;justify-content:center;padding:8px 12px}
+.peek .ico{width:16px;height:16px}
+.reveal[aria-expanded=true] .peek{color:#576c65;background:white}
+.recall-card .solution[hidden]{display:none}
+.solution{border-top:1px solid #e0eae3;padding-top:13px;margin:13px 0 0;cursor:pointer;touch-action:manipulation}
+.solution .english{margin:5px 0 0}
+.recall-translation .solution{margin-top:4px;padding:0;border:0}
+.recall-translation .english{margin:0 0 6px}
+@media(min-width:841px) and (max-width:1110px){
+ #book-header .top{grid-template-columns:1fr auto auto}
+ #book-header .unitcap{display:none}
+ #book-header .versions a,#book-header .versions span{padding-inline:9px}
+ #book-header #actions .btn{padding-inline:9px}
+}
+@media(max-width:840px){
+ #book-header .top{grid-template-columns:1fr auto;gap:7px;padding:10px 0 6px}
+ #book-header .versions{grid-row:2;grid-column:1/-1}
+ #book-header .versions a,#book-header .versions span{flex:1}
+ #book-header #actions .btn{padding-inline:11px}
+}
+@media(max-width:610px){
+ #book-header #actions .btn,#book-header #mix{padding-inline:8px;font-size:13px;min-height:38px}
+ #book-header #actions{gap:4px}
+ .read-card.recall-card{padding:12px 14px;gap:9px}
+ .recall-card .reveal{gap:10px}
+ .recall-card .translated,.recall-meaning,.recall-translation .prompt-text{font-size:15px}
+ .recall-card .peek{padding:6px 9px;font-size:13px;min-height:37px}
+ .recall-card .peek .ico{display:none}
+ .recall-card .read-number{margin-top:1px}
+}
+@media(max-width:480px){
+ #book-header #mix span{display:none}
+ #book-header #mix .ico{display:block;width:17px;height:17px}
+ #book-header #mix{padding:4px;width:29px}
+ #book-header .brand{gap:5px}
+ #book-header .brand h1{font-size:16px}
+ #book-header .brand>svg{width:26px;height:26px}
+ #book-header .top{gap:6px 3px}
+}
+@media(max-width:365px){
+ #book-header .brand>svg{display:none}
+ #book-header #actions .btn{padding-inline:6px}
+ #book-header #actions #mix{width:27px}
+ .recall-card .reveal{gap:6px}
+}
+
+#book-header{position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #183e3705}
+#read-layout{display:grid;grid-template-columns:minmax(0,1fr) 237px;gap:22px;align-items:start;padding:21px 0 16px}
+#quick{position:sticky;top:147px;padding:18px}
+#quick .numbers{margin:17px 0}
+#quick .btn{width:100%}
+.reading{display:grid;gap:14px}
+.read-card{padding:18px 25px 12px;min-width:0;overflow-wrap:anywhere}
+.read-meta,.read-key,.read-bottom{display:flex;align-items:center;gap:11px}
+.read-meta{margin-bottom:10px;align-items:baseline}
+.read-number{align-self:flex-start;display:flex;align-items:center;justify-content:center;flex:none;line-height:1;min-height:27px;min-width:32px;padding:4px 5px;background:#e5f2eb;color:#136456;border-radius:7px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.read-key{flex:1;gap:5px 9px;flex-wrap:wrap;line-height:1.5;min-width:0}
+.base-word,.read-key mark.filled{font-family:"Segoe UI",Arial,sans-serif;font-weight:650;font-size:17px}
+.base-word{color:#244a46}
+.meaning{font-size:14px}
+.read-origin{font-size:13px;color:var(--sub);white-space:nowrap}
+.english{font:normal 23px/1.55 var(--latin);color:#152b30;margin-bottom:9px;white-space:pre-line}
+mark.filled,mark.cn-match{border-radius:4px;color:#065e49;background:#d9f3e5;font-weight:bold;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.read-card.cue-card{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:16px;padding:19px 22px}
+.cue-card .read-number{margin-top:2px}
+.cue-card dl,.cue-card dt,.cue-card dd{margin:0}
+.translation-pair{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);align-items:baseline;gap:20px}
+.translation-pair+.translation-pair{border-top:1px solid #e4eee9;margin-top:13px;padding-top:13px}
+.translation-pair dt{font-size:17px;font-weight:550;color:#234440;line-height:1.65}
+.translation-pair dd{font:normal 22px/1.5 var(--latin)}
+.english-only .translation-pair{grid-template-columns:minmax(0,1fr)}
+@media(max-width:680px){
+ .read-card.cue-card{gap:10px;padding:14px 15px}
+ .translation-pair{grid-template-columns:minmax(0,1fr);gap:5px}
+ .translation-pair dt{font-size:16px}
+ .translation-pair dd{font-size:20px}
+ .translation-pair+.translation-pair{margin-top:10px;padding-top:10px}
+}
+.source-word{font-weight:700;color:#1c564c;text-decoration:underline;text-decoration-color:#9bcfc0;text-underline-offset:4px}
+.equal{color:#49766a;font-size:18px}
+.translated{font-size:15px;color:#4c6261;line-height:1.75}
+.tip{font-size:14px;color:var(--sub);margin:5px 0 0}
+.tip summary{width:fit-content;cursor:pointer;line-height:1.55;font-size:13px;font-weight:550;padding:7px 4px 5px 0;color:var(--deep)}
+.tip summary:focus-visible{outline:3px solid #d2901a;outline-offset:1px}
+.tip p{padding:9px 13px;line-height:1.75;background:#f3f7f3;border-radius:9px;margin:4px 0 5px;color:#2a5149}
+.english-only .zh{display:none}
+.read-bottom{justify-content:space-between;gap:12px;margin:19px 0 6px}
+.read-bottom button{min-height:44px}
+@media(max-width:1040px){
+ #read-layout{grid-template-columns:minmax(0,1fr) 209px;gap:15px}
+ #quick{padding:13px}
+ .read-card{padding:16px 20px 10px}
+ .english{font-size:22px}
+}
+@media(max-width:920px),(max-height:535px){
+ #read-layout{display:block;padding-top:15px}#quick{display:none}
+}
+@media(max-width:610px){
+ .read-card{padding:13px 15px 8px}
+ #read-layout{padding-top:11px}.reading{gap:11px}
+ .read-meta{margin-bottom:9px;gap:7px;align-items:flex-start}
+ .read-key{gap:1px 6px;line-height:1.5}.read-origin{font-size:11px;line-height:24px}
+ .base-word,.read-key mark.filled{font-size:15px}
+ .read-number{font-size:12px;min-width:27px;min-height:23px}
+ .meaning{font-size:13px}
+ .english{font-size:20px;line-height:1.5}
+ .translated{font-size:14px}
+ .tip summary{padding:8px 4px 6px 0}
+ #book-header #actions .btn .ico{display:none}
+}
+@media(max-height:535px){#book-header{position:relative}}
+
+.top{display:grid;grid-template-columns:1fr auto 1fr;gap:16px}
+#actions{justify-content:flex-end}
+.versions{display:flex;align-items:stretch;gap:3px;border:1px solid #dce8e0;border-radius:13px;padding:3px;background:#f2f6f3}
+.versions a,.versions span{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:7px 16px;color:#51655e;font-weight:600;font-size:14px;text-decoration:none;line-height:1.4;white-space:nowrap;border-radius:10px;touch-action:manipulation}
+.versions [aria-current]{color:#fff;background:var(--green);box-shadow:0 2px 4px #14544520}
+.versions a:focus-visible{outline:3px solid #d2901a;outline-offset:3px}
+.versions a:hover{color:var(--deep);background:#e2eee7}
+.versions svg{width:17px;height:17px}
+.inline-entry{display:inline-block;max-width:calc(100% - 12px);width:12em;min-height:44px;padding:6px 10px;margin:4px 3px;border:1px solid #abd1c2;border-bottom:2px solid var(--green);border-radius:8px 8px 4px 4px;background:#f1f9f4;color:var(--deep);font:600 20px/1.45 var(--latin);text-align:center;vertical-align:baseline;appearance:none;caret-color:var(--deep)}
+.inline-entry.word{width:9em}
+.inline-entry.split{width:6.6em}
+.inline-entry::placeholder{color:#55766b;font:400 15px/1.5 "Microsoft YaHei","PingFang SC",sans-serif}
+.inline-entry:focus{outline:2px solid #257a6a;outline-offset:1px;background:#fff;border-color:transparent;box-shadow:0 0 0 5px #e9f6ee}
+body[data-mode="write"] .qtext:has(input){padding-top:21px;padding-bottom:25px;line-height:1.8}
+body[data-mode="write"] .qtools .quiet{min-height:42px}
+body[data-mode="write"] .clue{background:#edf6f1;padding:7px 14px;border-radius:8px;font-size:20px}
+body[data-mode="write"] .footrow{row-gap:6px}
+body[data-mode="write"] .footrow .primary{min-height:44px}
+@media(max-width:880px){
+ .unitcap{display:none}.versions a,.versions span{padding-inline:12px}
+ .top{gap:10px;min-height:66px}
+}
+@media(max-width:690px){
+ .top{grid-template-columns:1fr auto;gap:6px 4px;padding:9px 0 4px}
+ .versions{grid-row:2;grid-column:1/-1}.versions span,.versions a{flex:1;min-height:37px}
+ .versions svg{width:16px;height:16px}
+ .inline-entry{font-size:19px;width:11em}.inline-entry.word{width:8.7em}
+ .inline-entry.split{width:6.2em}
+ body[data-mode="write"] .qtext:has(input){padding:12px 0 19px;line-height:1.7}
+ body[data-mode="write"] .footrow .row{margin-left:auto}
+}
+@media(max-width:380px){
+ .inline-entry{font-size:18px}.inline-entry.split{width:5.7em}
+ .inline-entry::placeholder{font-size:14px}
+ body[data-mode="write"] .qtools{gap:4px}
+}
+@media(max-width:345px){
+ .brand h1{font-size:15px}
+ #actions .btn,#actions .quiet{gap:3px;padding-inline:4px}
+ #actions .ico{display:none}
+}
+@media(min-width:691px) and (max-width:1024px){
+ .top{gap:8px}
+ .versions a,.versions span{padding-inline:9px;gap:5px}
+ .unitcap{display:none}
+}
+@media(min-width:691px) and (max-width:790px){
+ #actions .ico{display:none}
+ #actions .btn,#actions .quiet{padding-inline:9px}
+ #actions{gap:3px}
+ .versions a,.versions span{padding-inline:8px}
+}
+@media(max-width:371px){
+ .versions a,.versions span{padding-inline:4px;gap:4px}
+}
+
+</style>
+</head>
+<body data-mode="read">
+<header id="book-header">
+ <div class="wrap top">
+  <div class="brand"><svg aria-hidden="true" width="39" height="39" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#12665a"/><path d="M7.5 11.3C11 10 16 11 20 14c4-3 9-4 12.5-2.7v17C28 27 24 28 20 31c-4-3-8-4-12.5-2.7Z" fill="#f6ffed"/><path d="M20 14v17" fill="none" stroke="#12665a" stroke-width="2"/><path d="M23 8.8 29 7v13l-3-1.5-3 3Z" fill="#f3bc50"/></svg>
+   <h1>英语复习室</h1><span class="unitcap">第一至第四单元</span>
+  </div>
+  <div class="versions" role="group" aria-label="切换练习版本，进度分别保存"><a data-version="choice" href="./"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h8M8 11l3 3 10-10"/></svg>点选版</a><a data-version="write" href="./fill.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 15-1 6 6-1L21 8l-5-5ZM13.5 5.5l5 5M13 21h8"/></svg>输入版</a><span aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 5 3 2.5 4.5V19C5 17.5 9 17.5 12 19.5C15 17.5 19 17.5 21.5 19V4.5C19 3 15 3 12 5ZM12 5V19.5"/></svg>背诵版</span></div>
+  <div id="actions" class="row"></div>
+ </div>
+ <nav class="wrap" id="tabs" aria-label="按题型切换"></nav>
+</header>
+<main class="wrap">
+ <div id="read-layout">
+  <div id="practice"></div>
+  <aside class="card" id="quick" aria-label="按题号定位"></aside>
+ </div>
+ <footer><span>背诵版单独记录题序，不计入答题成绩</span><span id="offline" aria-live="polite"></span></footer>
+</main>
+<noscript>请在浏览器中启用 JavaScript 查看背诵内容。</noscript>
+<script type="application/json" id="deck">{"items":{"W01":{"id":"W01","k":"W","n":1,"u":1,"o":1,"en":"A large quantity of real cases suggest that the average speed of the vehicles ________ closely with the severity of the accident caused.","cn":"大量真实案例表明，车辆的平均行驶速度与事故的严重程度密切相关。","ans":["correlates"],"paper":21,"tip":"主语是单数 speed，动词加 s。把 correlates closely with 连起来读，表示“与……密切相关”。","meaning":"相关联","base":"correlate"},"W02":{"id":"W02","k":"W","n":2,"u":1,"o":2,"en":"In schools, teachers and pupils alike often ________ that if a concept has been easy to learn, then the lesson has been successful.","cn":"在学校里，老师和学生往往都认为，如果一个概念很容易学懂，那这堂课就很成功。","ans":["assume"],"paper":12,"tip":"assume that 后接完整的判断。主语 teachers and pupils 是复数，用原形。","meaning":"认为，假定","base":"assume"},"W03":{"id":"W03","k":"W","n":3,"u":1,"o":3,"en":"The company’s new president will have to ________ some complicated legal problems from his predecessor (前任).","cn":"公司的新任总裁将不得不接手前任留下的一些复杂的法律问题。","ans":["inherit"],"paper":17,"tip":"inherit … from … 既能说继承遗产，也能说接手前任留下的难题。","meaning":"接手，继承","base":"inherit"},"W04":{"id":"W04","k":"W","n":4,"u":1,"o":4,"en":"Every year, 1.25 million people die in traffic accidents around the world, which is ________ to the entire population of China’s Lijiang City.","cn":"全球每年有125万人死于交通事故，这个数字相当于中国丽江市的总人口。","ans":["equivalent"],"paper":13,"tip":"看到 is 和空后的 to，想起 be equivalent to，意思是“相当于”。","meaning":"相当的","base":"equivalent"},"W05":{"id":"W05","k":"W","n":5,"u":1,"o":5,"en":"What is fundamental to a company’s survival is to ________ and always go a few steps ahead in the industry.","cn":"一家企业要想生存下去，关键在于不断创新，在行业中始终领先几步。","ans":["innovate"],"paper":10,"tip":"这里说企业要主动创新。to 后接动词原形 innovate，和后面的 go 并列。","meaning":"创新","base":"innovate"},"W06":{"id":"W06","k":"W","n":6,"u":1,"o":6,"en":"All the member countries at the conference have signed a treaty to ________ their loyalty to the alliance.","cn":"所有与会成员国都签署了一项条约，以宣示对该联盟的忠诚。","ans":["proclaim"],"paper":20,"tip":"把 proclaim their loyalty 连起来记，意思是“公开宣示忠诚”。","meaning":"公开宣示","base":"proclaim"},"W07":{"id":"W07","k":"W","n":7,"u":1,"o":7,"en":"Huawei, a Chinese technology company that provides telecommunications equipment and sells consumer electronics, enjoys high ________ both locally and internationally.","cn":"华为是一家提供电信设备并销售消费电子产品的中国科技公司，在国内外都享有很高的声誉。","ans":["prestige"],"paper":11,"tip":"enjoy high prestige 表示“享有很高的声誉”。high 后面缺一个名词。","meaning":"声誉","base":"prestige"},"W08":{"id":"W08","k":"W","n":8,"u":1,"o":8,"en":"The railway company claimed that they would ________ 20 percent of a fare if their train is more than an hour late.","cn":"铁路公司表示，如果列车晚点超过一小时，他们将退还乘客20%的票款。","ans":["refund"],"paper":23,"tip":"退款的金额可以直接跟在 refund 后。would 后用原形。","meaning":"退还","base":"refund"},"W09":{"id":"W09","k":"W","n":9,"u":1,"o":9,"en":"Lu Xun produced many long-lasting short stories, the themes of which cover an extensive ________ and reflect a multitude of aspects of social life.","cn":"鲁迅创作了许多经久不衰的短篇小说，题材范围广泛，反映了社会生活的方方面面。","ans":["range"],"paper":8,"tip":"看到 cover an extensive …，想起 cover a wide range，表示“涵盖很广的范围”。","meaning":"范围","base":"range"},"W10":{"id":"W10","k":"W","n":10,"u":1,"o":10,"en":"Agricultural technologies have ________ farm production, resulting in a dramatic increase in grain output.","cn":"农业技术使农业生产发生了革命性变化，粮食产量因此大幅提高。","ans":["revolutionized"],"paper":9,"tip":"have 后用过去分词 revolutionized。宾语是 farm production，表示农业生产发生了巨变。","meaning":"使发生巨变","base":"revolutionize"},"W11":{"id":"W11","k":"W","n":11,"u":1,"o":11,"en":"He was sentenced to ten years’ imprisonment for ________ the stock market and making huge profits illegally.","cn":"他因操纵股市、非法牟取巨额利润而被判处十年监禁。","ans":["rigging"],"paper":2,"tip":"for 后跟动名词，与 making 并列。rig 先双写 g，再加 ing。","meaning":"操纵","base":"rig"},"W12":{"id":"W12","k":"W","n":12,"u":1,"o":12,"en":"The city spent over $1 billion on its museums and stadiums, ________ it failed to look after its schools.","cn":"这座城市在博物馆和体育场馆上投入了超过十亿美元，却忽视了当地学校的需求。","ans":["whereas"],"paper":7,"tip":"前半句是大笔投入，后半句是疏于照顾。用 whereas 连接这两种相反的情况。","meaning":"而，却","base":"whereas"},"W13":{"id":"W13","k":"W","n":13,"u":4,"o":1,"en":"The company, which started out by handling big data, has now ________ into a high-prestige enterprise that covers many domains of Internet services.","cn":"这家公司靠处理大数据起家，如今已发展成为一家享有盛誉、涉足多个互联网服务领域的企业。","ans":["evolved"],"paper":3,"tip":"evolve into 表示“逐渐发展成”。前面有 has，填过去分词 evolved。","meaning":"发展，演变","base":"evolve"},"W14":{"id":"W14","k":"W","n":14,"u":4,"o":2,"en":"For decades, the U.S. led the world in the proportion of citizens with college degrees, but in recent years it has been ________ by other countries.","cn":"几十年来，美国拥有大学学位的公民比例一直居世界首位，但近年已被其他国家超过。","ans":["surpassed"],"paper":18,"tip":"这里说原来的领先者被超越。has been … by 提示被动语态，用 surpassed。","meaning":"超过","base":"surpass"},"W15":{"id":"W15","k":"W","n":15,"u":4,"o":3,"en":"After 30 years’ living in Guangzhou, Elizabeth has been ________ into the local culture, and now she speaks fluent Cantonese.","cn":"伊丽莎白在广州生活了三十年，已经融入当地文化，如今能说一口流利的粤语。","ans":["assimilated"],"paper":19,"tip":"be assimilated into a culture 表示“融入一种文化”。空前已有 has been。","meaning":"融入","base":"assimilate"},"W16":{"id":"W16","k":"W","n":16,"u":4,"o":4,"en":"The lawyer’s arguments are well grounded because he has collected enough ________ concerning the case.","cn":"这位律师就此案收集了充足的证据，所以他的论点有充分依据。","ans":["proof"],"paper":5,"tip":"和近义词题里的 proof = evidence 一起记。collect enough proof 表示“收集足够的证据”。","meaning":"证据","base":"proof"},"W17":{"id":"W17","k":"W","n":17,"u":4,"o":5,"en":"It is proved that playing sports can ________ the social development of young people, teaching them how to interact with peers outside the classroom.","cn":"事实证明，参加体育运动可以促进青少年的社会性发展，让他们学会在课堂之外与同龄人交往。","ans":["foster"],"paper":25,"tip":"foster development 表示“促进发展”。can 后接动词原形。","meaning":"促进","base":"foster"},"W18":{"id":"W18","k":"W","n":18,"u":4,"o":6,"en":"Big-name employers, from central enterprises to tech giants, have a(n) ________ in favor of recruiting graduates from prestigious universities.","cn":"从中央企业到科技巨头，知名雇主在招聘时往往对名校毕业生有所偏爱。","ans":["bias"],"paper":22,"tip":"a bias in favor of … 表示“偏爱……”。相反方向可用 a bias against。","meaning":"偏好，偏见","base":"bias"},"W19":{"id":"W19","k":"W","n":19,"u":4,"o":7,"en":"There has been so much media ________ of the facts that nobody knows the truth of the issue.","cn":"媒体对事实的歪曲如此严重，以至于没人知道事情的真相。","ans":["manipulation"],"paper":15,"tip":"manipulation of the facts 是“歪曲事实”。much 后面要填名词。","meaning":"操纵，歪曲","base":"manipulation"},"W20":{"id":"W20","k":"W","n":20,"u":4,"o":8,"en":"The executives believed that combining the two work teams would ________ their strength by several times.","cn":"管理层认为，把两个工作团队合并起来，可以使团队的实力增强数倍。","ans":["multiply"],"paper":14,"tip":"by several times 提示成倍增加。would 后用 multiply，保留词尾 y。","meaning":"成倍增加","base":"multiply"},"W21":{"id":"W21","k":"W","n":21,"u":4,"o":9,"en":"It is the company’s ________ decision to sell part of its business to focus on its core products.","cn":"为了专注于核心产品而出售部分业务，是公司的一项战略性决策。","ans":["strategic"],"paper":4,"tip":"decision 是名词，前面要用形容词。strategy 是“战略”，strategic 是“战略性的”。","meaning":"战略性的","base":"strategic"},"W22":{"id":"W22","k":"W","n":22,"u":4,"o":10,"en":"If the air pressure in aircraft cabin becomes lower, oxygen masks will ________ drop down.","cn":"如果飞机客舱内的气压降低，氧气面罩就会自动落下。","ans":["automatically"],"paper":1,"tip":"这里修饰 drop down，用副词 automatically，表示“自动落下”。","meaning":"自动地","base":"automatically"},"W23":{"id":"W23","k":"W","n":23,"u":4,"o":11,"en":"These top-secret documents should never have been released into the public ________.","cn":"这些绝密文件本不该进入公共领域，让公众得以查阅。","ans":["domain"],"paper":16,"tip":"public domain 是固定搭配，表示“公共领域”。一起记 in the public domain。","meaning":"领域","base":"domain"},"W24":{"id":"W24","k":"W","n":24,"u":4,"o":12,"en":"Environmentalists are doing everything within their power to ________ the impact of the oil spill.","cn":"环保人士正竭尽所能，力求将漏油事故的影响降至最低。","ans":["minimize"],"paper":6,"tip":"minimize the impact 意为“把影响降到最低”。翻译题还会用它来搭配违约率。","meaning":"使降至最低","base":"minimize"},"W25":{"id":"W25","k":"W","n":25,"u":4,"o":13,"en":"Some manual labor is bound to be ________ by artificial intelligence, so workers need retraining for more technical jobs.","cn":"部分体力劳动注定会被人工智能取代，因此劳动者需要接受再培训，以胜任技术要求更高的工作。","ans":["displaced"],"paper":24,"tip":"此处指工作被人工智能取代。be displaced by 是“被……取代”，be surpassed by 是“被……超越”。","meaning":"取代","base":"displace"},"P01":{"id":"P01","k":"P","n":1,"u":1,"o":1,"en":"If someone tries to persuade you to invest in a project that is least likely to pay off, you might as well _______________ it.","cn":"如果有人劝你投资一个几乎不可能带来回报的项目，你大可以对这番劝说充耳不闻。","ans":["close your ears to"],"paper":3,"tip":"close one’s ears to 表示“对……充耳不闻”。主语是 you，把 one’s 换成 your。","meaning":"对……充耳不闻","base":"close one’s ears to"},"P02":{"id":"P02","k":"P","n":2,"u":1,"o":2,"en":"All doctoral students are expected to hand in their thesis abstracts before Friday, so don’t _______________ details for the time being.","cn":"所有博士生都应在周五之前提交学位论文摘要，所以暂时不必为细节费神。","ans":["sweat over"],"paper":13,"tip":"想象赶论文时急得冒汗。sweat over details 就是“为细节费神”。","meaning":"为……费神","base":"sweat over"},"P03":{"id":"P03","k":"P","n":3,"u":1,"o":3,"en":"It will take some time for the applicants to _______________ the forms for overseas study programs.","cn":"申请人需要花些时间来填写海外学习项目的申请表。","ans":["fill out"],"paper":18,"tip":"看到 forms 想起 fill out a form。填写表格时，out 跟在 fill 后面。","meaning":"填写","base":"fill out"},"P04":{"id":"P04","k":"P","n":4,"u":1,"o":4,"en":"People in rural or underserved urban areas tend to be much _______________ when it comes to the latest computing technology.","cn":"在使用最新计算机技术方面，农村及公共服务不足的城市地区的居民往往远远落后于时代。","ans":["behind the times"],"paper":22,"tip":"behind the times 表示“跟不上时代”。注意要有 the，times 用复数。","meaning":"落后于时代","base":"behind the times"},"P05":{"id":"P05","k":"P","n":5,"u":1,"o":5,"en":"He couldn’t find the application form; probably he had not even been given one _______________.","cn":"他找不到申请表，可能从一开始就没人给过他。","ans":["in the first place"],"paper":8,"tip":"这里在追溯事情最初的情况。放在句尾的 in the first place 表示“一开始”。","meaning":"一开始","base":"in the first place"},"P06":{"id":"P06","k":"P","n":6,"u":1,"o":6,"en":"The fall in the value of the Japanese yen (日元) might _______________ a very slight increase in interest rates of perhaps a quarter of one percent.","cn":"日元贬值可能会导致利率小幅上升，涨幅或许只有0.25个百分点。","ans":["result in"],"paper":12,"tip":"原因 result in 结果。把顺序倒过来说就是结果 result from 原因。","meaning":"导致","base":"result in"},"P07":{"id":"P07","k":"P","n":7,"u":3,"o":1,"en":"It is an army man’s duty to _______________ orders strictly during a military operation.","cn":"在军事行动中，严格执行命令是军人的职责。","ans":["act on"],"paper":14,"tip":"act on orders 指“按命令行事”。act on advice 也同样表示“听从建议”。","meaning":"按……行事","base":"act on"},"P08":{"id":"P08","k":"P","n":8,"u":3,"o":2,"en":"If you have _______________ all the exercises in this book, you are ready for the advanced course.","cn":"如果你已经坚持做完了本书中的所有练习，就可以学习进阶课程了。","ans":["followed through"],"paper":20,"tip":"原题用 follow through，表示坚持做完。have 后填 followed through。接具体事项时也常见 follow through on 或 with。","meaning":"坚持做完","base":"follow through"},"P09":{"id":"P09","k":"P","n":9,"u":3,"o":3,"en":"The government programs are intended to _______________ poverty throughout the country within ten years.","cn":"这些政府项目旨在十年内在全国范围内消除贫困。","ans":["be rid of"],"paper":21,"tip":"be rid of poverty 表示“摆脱贫困”。空前已有 to，从 be 开始填。","meaning":"摆脱，消除","base":"be rid of"},"P10":{"id":"P10","k":"P","n":10,"u":3,"o":4,"en":"Talk to someone or a professional about your problems. Don’t let your depression _______________.","cn":"把你的烦恼说给别人或专业人士听，别让低落的情绪不断积累。","ans":["build up"],"paper":19,"tip":"let 后面是宾语加动词原形。build up 用来表示压力或情绪逐渐积累。","meaning":"积累","base":"build up"},"P11":{"id":"P11","k":"P","n":11,"u":3,"o":5,"en":"An alarming number of physicians are unable to _______________ the pressure of practicing everyday medicine.","cn":"许多医生无法应对日常诊疗工作的压力，人数之多令人担忧。","ans":["cope with"],"paper":5,"tip":"cope with pressure 是“应对压力”。struggle with 更强调应付起来很吃力，本题按原卷选 cope with。","meaning":"应对","base":"cope with"},"P12":{"id":"P12","k":"P","n":12,"u":3,"o":6,"en":"It would do good if scholars could _______________ and exchange ideas with their counterparts at home and abroad.","cn":"如果学者们能主动与国内外同行联系并交流想法，将大有裨益。","ans":["reach out"],"paper":10,"tip":"reach out 表示“主动联系”。向某人伸出手就是 reach out to someone。","meaning":"主动联系","base":"reach out"},"P13":{"id":"P13","k":"P","n":13,"u":3,"o":7,"en":"Money remains to be a problem, but _______________ that the plan is progressing nicely.","cn":"资金仍是个问题，但除此之外，计划进展顺利。","ans":["aside from"],"paper":9,"tip":"aside from that 表示“除此之外”。这里 aside 在前，后面紧跟 from。","meaning":"除……以外","base":"aside from"},"P14":{"id":"P14","k":"P","n":14,"u":3,"o":8,"en":"The company denied the rumors and _______________ reports that it was on the verge of bankruptcy.","cn":"这家公司否认了有关传言，并对声称公司濒临破产的报道不予理会。","ans":["brushed aside"],"paper":16,"tip":"brush aside 表示“把……撇在一边，不予理会”。与 denied 并列，所以用 brushed。","meaning":"不予理会","base":"brush aside"},"P15":{"id":"P15","k":"P","n":15,"u":4,"o":1,"en":"He built up a successful business within short years but it was all done _______________ his health.","cn":"他在短短几年内就取得了事业上的成功，但这一切都是以牺牲健康为代价的。","ans":["at the expense of"],"paper":2,"tip":"at the expense of his health 表示“以牺牲健康为代价”。注意 expense 用单数。","meaning":"以……为代价","base":"at the expense of"},"P16":{"id":"P16","k":"P","n":16,"u":4,"o":2,"en":"The company’s stock has declined by more than 50 percent since the start of this year, _______________ last year when it gained 30 percent.","cn":"今年年初以来，该公司的股价已下跌超过50%，这与去年上涨30%的情况形成鲜明对比。","ans":["in contrast with"],"paper":15,"tip":"今年跌、去年涨。in contrast with 把这两个情况放在一起作对比。","meaning":"与……形成对比","base":"in contrast with"},"P17":{"id":"P17","k":"P","n":17,"u":4,"o":3,"en":"When you have to cope with so many issues at the same time, mistakes _______________ happen.","cn":"当你不得不同时处理这么多问题时，犯错在所难免。","ans":["are bound to"],"paper":7,"tip":"be bound to do 表示“必然会做某事”。主语 mistakes 是复数，be 改为 are。","meaning":"必然会","base":"be bound to"},"P18":{"id":"P18","k":"P","n":18,"u":4,"o":4,"en":"The increasing number of solitary persons, in a sense, is _______________ the lack of communication in the modern world.","cn":"从某种意义上说，独居者日益增多，是现代社会人际沟通匮乏的一个隐喻。","ans":["a metaphor for"],"paper":1,"tip":"a metaphor for 表示“……的隐喻”。看见单数可数名词 metaphor，别漏掉 a。","meaning":"……的隐喻","base":"a metaphor for"},"P19":{"id":"P19","k":"P","n":19,"u":4,"o":5,"en":"In preparation for the scrabble competition, students are busy reviewing the words in the dictionary and trying to __________ them __________.","cn":"为了准备拼字比赛，学生们正忙着复习词典里的单词，努力把它们记牢。","ans":["commit","to memory"],"paper":4,"tip":"把想记住的内容放中间。commit them to memory 中的 them 已经给出，左右两空一起填。","meaning":"把……记牢","base":"commit … to memory"},"P20":{"id":"P20","k":"P","n":20,"u":4,"o":6,"en":"The doctor explained possible treatments but Leslie, still bothered by her unfinished work, was not _______________ anything.","cn":"医生讲解了可行的治疗方案，但莱斯莉还在为没做完的工作烦心，什么也没听进去。","ans":["taking in"],"paper":11,"tip":"take in 在这里是“听进去、理解”。was not 后用 taking in，take 去掉 e 再加 ing。","meaning":"听进去，理解","base":"take in"},"P21":{"id":"P21","k":"P","n":21,"u":4,"o":7,"en":"For the sake of security, visitors will have to _______________ to pass through metal detectors before entering the museum.","cn":"为保障安全，参观者进入博物馆前必须排队通过金属探测门。","ans":["queue up"],"paper":17,"tip":"通过安检要排队。queue up 是“排队”，queue 的拼写是 q 后面两组 ue。","meaning":"排队","base":"queue up"},"P22":{"id":"P22","k":"P","n":22,"u":4,"o":8,"en":"The executives believe that the Group _______________ manage its business despite the current highly uncertain economic environment.","cn":"管理层认为，尽管当前经济环境极不稳定，集团仍具备经营好自身业务的有利条件。","ans":["is well placed to"],"paper":6,"tip":"be well placed to do 表示“有条件做某事”。原题把 the Group 视为一个整体，用 is。","meaning":"具备有利条件","base":"be well placed to (do)"},"S01":{"id":"S01","k":"S","n":1,"u":2,"o":1,"en":"Officials claim that the chemical leak accident poses no real danger for surrounding residents.","cn":"官员们声称，这起化学品泄漏事故不会对周边居民构成实际威胁。","opts":["presents","alarms","boosts"],"means":["带来","使惊恐","提高"],"word":"poses","letter":"a","ans":["presents"],"paper":8,"tip":"poses a danger 可以换成 presents a danger，两个动词都有“构成、带来”的意思。","meaning":"构成"},"S02":{"id":"S02","k":"S","n":2,"u":2,"o":2,"en":"These arguments were valid a hundred years ago and they still hold true today.","cn":"这些论点一百年前就站得住脚，如今依然成立。","opts":["valuable","flawless","justifiable"],"means":["有价值的","毫无瑕疵的","有充分理由的"],"word":"valid","letter":"c","ans":["justifiable"],"paper":12,"tip":"论点 valid，说明它有理有据。justifiable 是“站得住脚的”，valuable 是“有价值的”。","meaning":"站得住脚的"},"S03":{"id":"S03","k":"S","n":3,"u":2,"o":3,"en":"There are rules to prohibit emission of poisonous waste, yet some factories disregard them for the sake of costs.","cn":"尽管有规定禁止排放有毒废物，一些工厂却为了节省成本而无视这些规定。","opts":["innovate","correlate","ignore"],"means":["创新","使相关联","不理会"],"word":"disregard","letter":"c","ans":["ignore"],"paper":11,"tip":"disregard the rules 和 ignore the rules 都表示“无视规定”。","meaning":"无视"},"S04":{"id":"S04","k":"S","n":4,"u":2,"o":4,"en":"His interpretation of the theory was not accurate or objective.","cn":"他对这一理论的解释既不准确，也不客观。","opts":["explanation","revolution","completion"],"means":["解释","变革","完成"],"word":"interpretation","letter":"a","ans":["explanation"],"paper":6,"tip":"interpretation of a theory 是对理论的解释，对应 explanation。","meaning":"解释"},"S05":{"id":"S05","k":"S","n":5,"u":2,"o":5,"en":"It is well documented that women generally have a longer life span than men.","cn":"有充分的资料表明，女性的寿命通常比男性长。","opts":["proven with facts","imposed with orders","announced with authority"],"means":["有事实证明","以命令强制推行","由权威人士宣布"],"word":"documented","letter":"a","ans":["proven with facts"],"paper":1,"tip":"well documented 表示有充分的资料佐证。抓住“有事实证明”，对应 proven with facts。","meaning":"有事实佐证的"},"S06":{"id":"S06","k":"S","n":6,"u":2,"o":6,"en":"The attorney’s arguments are valid since he has collected enough proof concerning the case.","cn":"这位律师就此案收集了充足的证据，因此他的论点站得住脚。","opts":["assurance","promotion","evidence"],"means":["保证","晋升","证据"],"word":"proof","letter":"c","ans":["evidence"],"paper":5,"tip":"律师收集的是 evidence。另一组填空用了相同搭配 collect enough proof。","meaning":"证据"},"S07":{"id":"S07","k":"S","n":7,"u":2,"o":7,"en":"We hope that our research will have an impact on the environment, especially the air quality in cities.","cn":"我们希望这项研究能对环境，尤其是对城市空气质量产生影响。","opts":["initiative","influence","analysis"],"means":["倡议","影响","分析"],"word":"impact","letter":"b","ans":["influence"],"paper":15,"tip":"have an impact on 和 have an influence on 都是“对……有影响”。","meaning":"影响"},"S08":{"id":"S08","k":"S","n":8,"u":2,"o":8,"en":"The system is so sensitive that it can detect changes in temperature as small as 0.003 degrees.","cn":"这套系统非常灵敏，连0.003度这样微小的温度变化都能检测出来。","opts":["identify","inherit","convert"],"means":["识别","继承","转换"],"word":"detect","letter":"a","ans":["identify"],"paper":3,"tip":"detect changes 指识别出变化。identify 是识别，convert 是转换。","meaning":"检测出"},"S09":{"id":"S09","k":"S","n":9,"u":2,"o":9,"en":"The president said curbing the addiction of alcohol would save money and prolong lives.","cn":"总统说，遏制酒精成瘾既能节省开支，又能延长人的寿命。","opts":["persist","delay","extend"],"means":["坚持","推迟","延长"],"word":"prolong","letter":"c","ans":["extend"],"paper":7,"tip":"prolong lives 和 extend lives 都是“延长寿命”。delay 强调推迟某个时间点。","meaning":"延长"},"S10":{"id":"S10","k":"S","n":10,"u":2,"o":10,"en":"We still have no conclusive proof that climate change is caused solely by human activity.","cn":"我们仍然没有确凿的证据证明气候变化完全由人类活动引起。","opts":["decisive","dominant","apparent"],"means":["决定性的","占主导地位的","明显的"],"word":"conclusive","letter":"a","ans":["decisive"],"paper":2,"tip":"conclusive proof 是足以定论的证据，对应 decisive。apparent 只表示明显或表面上的。","meaning":"确凿的"},"S11":{"id":"S11","k":"S","n":11,"u":2,"o":11,"en":"The research team has been tracking atmospheric temperatures in the region for two decades.","cn":"这个研究团队二十年来一直在跟踪监测该地区的大气温度。","opts":["generating","following","spinning"],"means":["产生","跟踪","旋转"],"word":"tracking","letter":"b","ans":["following"],"paper":4,"tip":"研究团队持续记录温度变化，tracking 在这里接近 following。注意两者都用 ing 形式。","meaning":"跟踪"},"S12":{"id":"S12","k":"S","n":12,"u":2,"o":12,"en":"Concentration is defined as the process of centering one’s attention over a period of time.","cn":"专注被定义为在一段时间内集中注意力的过程。","opts":["outlined","distinguished","explained"],"means":["概述","区分","解释"],"word":"defined","letter":"c","ans":["explained"],"paper":10,"tip":"be defined as 是“被定义为”。三个选项中 explained 最接近“说明含义”。","meaning":"给……下定义"},"S13":{"id":"S13","k":"S","n":13,"u":2,"o":13,"en":"There is still no general consensus on whether global warming is real or not.","cn":"关于全球变暖是否确实存在，人们仍未普遍达成共识。","opts":["agreement","conclusion","definition"],"means":["一致意见","结论","定义"],"word":"consensus","letter":"a","ans":["agreement"],"paper":9,"tip":"达成共识用 reach a consensus，也可以说 reach an agreement。得出结论用 draw a conclusion。","meaning":"共识"},"S14":{"id":"S14","k":"S","n":14,"u":2,"o":14,"en":"Environmentalists advocate that all vehicles keep to exhaust emission standard.","cn":"环保人士主张所有车辆都应达到尾气排放标准。","opts":["support","determine","indicate"],"means":["支持","决定","表明"],"word":"advocate","letter":"a","ans":["support"],"paper":13,"tip":"advocate 在这里是动词，表示“主张、支持”，与 support 同义。","meaning":"主张，支持"},"S15":{"id":"S15","k":"S","n":15,"u":2,"o":15,"en":"It is important to maintain a constant temperature inside the greenhouse.","cn":"让温室内的温度保持恒定十分重要。","opts":["keep","contain","restrict"],"means":["保持","包含","限制"],"word":"maintain","letter":"a","ans":["keep"],"paper":14,"tip":"maintain a constant temperature 就是 keep a constant temperature，表示“保持温度恒定”。","meaning":"保持"},"T01":{"id":"T01","k":"T","n":1,"u":1,"o":1,"en":"Though advanced in years, he is still ____________________________ (撰文著书) sharing his insight into social issues.","cn":"他虽已年迈，却仍在撰文著书，分享自己对社会问题的独到见解。","ans":["penning articles and books"],"cues":["撰文著书"],"paper":13,"tip":"pen 可以作动词，表示“撰写”。is still 后用 penning，双写 n，再接 articles and books。"},"T02":{"id":"T02","k":"T","n":2,"u":1,"o":2,"en":"Fabre, a French naturalist in the nineteenth century, ______________________________ (倾注了毕生的精力来研究) insects and wrote many popular books on the lives of insects.","cn":"19世纪法国博物学家法布尔毕生致力于研究昆虫，并写了许多深受读者喜爱的书，介绍昆虫的生活。","ans":["dedicated his whole life to studying"],"cues":["倾注了毕生的精力来研究"],"paper":6,"tip":"先记 dedicate one’s life to，再接 studying。这里的 to 是介词，前面用过去式 dedicated。"},"T03":{"id":"T03","k":"T","n":3,"u":1,"o":3,"en":"Many parts of the country ____________________________ (存在师资短缺) in most rural elementary and secondary schools.","cn":"全国许多地区的大多数农村中小学都面临师资短缺的问题。","ans":["have a teacher shortage"],"cues":["存在师资短缺"],"paper":4,"tip":"拆成 have + a teacher shortage。主语是复数 Many parts，所以用 have。"},"T04":{"id":"T04","k":"T","n":4,"u":1,"o":4,"en":"Due to failed investments, he _______________________ (背负着沉重的债务) and cannot even afford to rent a small apartment.","cn":"由于投资失利，他背负着沉重的债务，甚至连一套小公寓都租不起。","ans":["carries a heavy debt"],"cues":["背负着沉重的债务"],"paper":15,"tip":"把债务想成身上的重担，搭配 carry a heavy debt。主语是 he，改为 carries。"},"T05":{"id":"T05","k":"T","n":5,"u":1,"o":5,"en":"The recent continuous storms ____________________________ (导致了价格飞涨) of vegetables and fruits in many provinces.","cn":"近期持续不断的暴风雨导致多个省份的蔬菜和水果价格飞涨。","ans":["have resulted in soaring prices"],"cues":["导致了价格飞涨"],"paper":10,"tip":"从短语题里的 result in 出发。storms 是复数，填 have resulted in，再加 soaring prices。"},"T06":{"id":"T06","k":"T","n":6,"u":2,"o":1,"en":"As carbon emissions continue to increase, the society, scientists and individuals should work together to _________(面对这个有史以来最大的挑战).","cn":"随着碳排放量持续增加，社会各界、科学家和每个人都应携手面对这一有史以来最大的挑战。","ans":["face the biggest challenge of all times"],"cues":["面对这个有史以来最大的挑战"],"paper":12,"tip":"face the biggest challenge 是主干。原答案末尾写 of all times。表达“有史以来”也常用 of all time。"},"T07":{"id":"T07","k":"T","n":7,"u":2,"o":2,"en":"Every time scientists put forward a new hypothesis, some would _______ (支持其主张), while others choose to __________ (无视其理论).","cn":"每当科学家提出新假说时，有些人会支持他们的主张，另一些人则选择无视他们的理论。","ans":["back their claims","disregard their theory"],"cues":["支持其主张","无视其理论"],"paper":17,"tip":"两空方向相反。支持主张用 back their claims，无视理论用 disregard their theory。"},"T08":{"id":"T08","k":"T","n":8,"u":2,"o":3,"en":"Healthcare professionals ________ (提出确凿的证据反对剧烈运动) for the elderly, since it leads to more harm than good.","cn":"医护专业人员提出了有力的证据，反对老年人进行剧烈运动，因为这样做弊大于利。","ans":["make a strong case against vigorous exercise"],"cues":["提出确凿的证据反对剧烈运动"],"paper":5,"tip":"make a strong case against 表示“提出有力的反对理由”。接上 vigorous exercise，表示剧烈运动。"},"T09":{"id":"T09","k":"T","n":9,"u":2,"o":4,"en":"The experiment on which they base their assumptions _________ (已被证明存在缺陷).","cn":"他们据以提出假设的那项实验已被证明存在缺陷。","ans":["has been proven to be flawed"],"cues":["已被证明存在缺陷"],"paper":11,"tip":"主语是单数 experiment。先说 has been proven，再补 to be flawed，表示“被证明有缺陷”。"},"T10":{"id":"T10","k":"T","n":10,"u":2,"o":5,"en":"On the other side are some more recent studies in this field, which used similar models but _________ (得出了不同的结论).","cn":"另一方面，这一领域近期还有一些研究采用了类似的模型，却得出了不同的结论。","ans":["came to different conclusions"],"cues":["得出了不同的结论"],"paper":19,"tip":"和 used 并列，用过去式 came。come to a conclusion 表示“得出结论”，不同结论用复数。"},"T11":{"id":"T11","k":"T","n":11,"u":3,"o":1,"en":"These early symptoms of cancer ____________________________ (经常察觉不到) or are mistaken for another mild condition.","cn":"这些癌症早期症状常常不易被察觉，或被误认为是其他轻微病症的表现。","ans":["often go undetected"],"cues":["经常察觉不到"],"paper":16,"tip":"go undetected 表示“未被察觉”。主语 symptoms 是复数，前面加上频率副词 often。"},"T12":{"id":"T12","k":"T","n":12,"u":3,"o":2,"en":"Most men keep to themselves their insecurities or struggles ____________________________ (因为害怕被认为是“弱者”).","cn":"大多数男性因为害怕被视为“弱者”，往往不向别人吐露自己的不安和挣扎。","ans":["due to a fear of being considered “weak”"],"cues":["因为害怕被认为是“弱者”"],"paper":14,"tip":"按三段记 due to / a fear of / being considered weak。of 后用 being，表示“被认为”。"},"T13":{"id":"T13","k":"T","n":13,"u":3,"o":3,"en":"According to a survey, about a third of the doctors said they ____________________________ (没有足够的时间经营家庭).","cn":"一项调查显示，约三分之一的医生表示，他们没有足够的时间料理家务、照顾家庭。","ans":["didn’t have enough time to run a family household"],"cues":["没有足够的时间经营家庭"],"paper":8,"tip":"先说 didn’t have enough time to，再接 run a family household。这里 run 指操持、管理。"},"T14":{"id":"T14","k":"T","n":14,"u":3,"o":4,"en":"__________________________________________ (养成习惯记录开支和收入) is important to rid yourself of financial trouble.","cn":"要摆脱财务困境，养成记录支出和收入的习惯十分重要。","ans":["Making it a practice to record your expenses and income"],"cues":["养成习惯记录开支和收入"],"paper":20,"tip":"make it a practice to do 表示“养成做某事的习惯”。整个短语作主语，用 Making 开头。"},"T15":{"id":"T15","k":"T","n":15,"u":4,"o":1,"en":"The banks and universities are working together to ________(将学生贷款违约率降至最低).","cn":"银行和高校正在通力合作，力争将学生贷款违约率降至最低。","ans":["minimize the student loan default rate"],"cues":["将学生贷款违约率降至最低"],"paper":1,"tip":"先说 minimize，再从中心词 rate 往前扩展。default rate 是违约率，student loan 限定贷款种类。"},"T16":{"id":"T16","k":"T","n":16,"u":4,"o":2,"en":"After years of dedicated study, it’s time for her to _________(获得学业上的回报).","cn":"经过多年的刻苦学习，她也该收获学业上的回报了。","ans":["reap the rewards of her studies"],"cues":["获得学业上的回报"],"paper":18,"tip":"把学习想成耕种。reap the rewards of 表示“收获……的回报”，后接 her studies。"},"T17":{"id":"T17","k":"T","n":17,"u":4,"o":3,"en":"The upcoming summit meeting brings opportunities to this small town, and also ________(在安全方面带来了严峻挑战).","cn":"即将举行的峰会给这座小镇带来了机遇，也在安全方面带来了严峻挑战。","ans":["poses serious challenges in terms of security"],"cues":["在安全方面带来了严峻挑战"],"paper":3,"tip":"和近义词题里的 pose a danger 一起记。单数主语用 poses，安全方面用 in terms of security。"},"T18":{"id":"T18","k":"T","n":18,"u":4,"o":4,"en":"A thesis author must _________(抵制住抄袭别人作品的诱惑) or borrow others’ ideas without full acknowledgment.","cn":"论文作者必须抵制抄袭他人作品的诱惑，也不能在未充分注明出处的情况下借用他人的观点。","ans":["resist the temptation to plagiarize other people’s work"],"cues":["抵制住抄袭别人作品的诱惑"],"paper":7,"tip":"resist the temptation to do 表示“抵制做某事的诱惑”。抄袭他人作品用 plagiarize other people’s work。"},"T19":{"id":"T19","k":"T","n":19,"u":4,"o":5,"en":"Some mysteries about the universe __________(仍是我们的科学无法企及的).","cn":"宇宙中的一些奥秘仍超出了现有科学所能解释的范围。","ans":["are still beyond the reach of our science"],"cues":["仍是我们的科学无法企及的"],"paper":2,"tip":"beyond the reach of … 表示“超出……可及的范围”。主语 mysteries 是复数，开头用 are still。"},"T20":{"id":"T20","k":"T","n":20,"u":4,"o":6,"en":"___________(回想一下没有手机的那些日子), people opened up more and interacted more with those around.","cn":"回想一下还没有手机的那些日子，那时人们更愿意敞开心扉，与身边的人交流也更多。","ans":["If you think back to the days before cell phones"],"cues":["回想一下没有手机的那些日子"],"paper":9,"tip":"回想过去用 think back to。把 the days 和 before cell phones 连起来，记住原句以 If you 开头。"}},"banks":{"W":["assume","correlate","equivalent","inherit","innovate","prestige","proclaim","range","refund","revolutionize","rig","whereas","assimilate","automatically","bias","displace","domain","evolve","foster","manipulation","minimize","multiply","proof","strategic","surpass"],"P":["behind the times","close one’s ears to","fill out","in the first place","point out","result in","sweat over","tend to","act on","aside from","be aware of","be rid of","brush aside","build up","cope with","follow through","reach out","struggle with","a metaphor for","at the expense of","be bound to","be well placed to (do)","commit … to memory","in contrast with","in terms of","queue up","take in"]},"names":{"W":"选词填空","P":"短语填空","S":"近义词选择","T":"句子翻译"}}</script>
+<script type="application/json" id="zh-targets">{"W01": ["相关"], "W02": ["认为"], "W03": ["接手"], "W04": ["相当于"], "W05": ["创新"], "W06": ["宣示"], "W07": ["声誉"], "W08": ["退还"], "W09": ["范围"], "W10": ["使", "发生了革命性变化"], "W11": ["操纵"], "W12": ["却"], "W13": ["发展"], "W14": ["超过"], "W15": ["融入"], "W16": ["证据"], "W17": ["促进"], "W18": ["偏爱"], "W19": ["歪曲"], "W20": ["使", "增强数倍"], "W21": ["战略性"], "W22": ["自动"], "W23": ["领域"], "W24": ["将", "降至最低"], "W25": ["取代"], "P01": ["对", "充耳不闻"], "P02": ["为", "费神"], "P03": ["填写"], "P04": ["落后于时代"], "P05": ["从一开始"], "P06": ["导致"], "P07": ["执行"], "P08": ["坚持做完"], "P09": ["消除"], "P10": ["积累"], "P11": ["应对"], "P12": ["主动", "联系"], "P13": ["除", "之外"], "P14": ["对", "不予理会"], "P15": ["以牺牲", "为代价"], "P16": ["与", "形成鲜明对比"], "P17": ["在所难免"], "P18": ["的一个隐喻"], "P19": ["把", "记牢"], "P20": ["听进去"], "P21": ["排队"], "P22": ["具备", "的有利条件"], "S01": ["构成"], "S02": ["站得住脚"], "S03": ["无视"], "S04": ["解释"], "S05": ["有充分的资料表明"], "S06": ["证据"], "S07": ["影响"], "S08": ["检测出来"], "S09": ["延长"], "S10": ["确凿的"], "S11": ["跟踪监测"], "S12": ["定义"], "S13": ["共识"], "S14": ["主张"], "S15": ["保持"]}</script>
+<script>(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const {items,names}=JSON.parse($('deck').textContent);
+const cnTargets=JSON.parse($('zh-targets').textContent);
+const types=Object.keys(names),key='eng.all.14.82.read.v1';
+const ids=k=>Object.keys(items).filter(id=>items[id].k===k);
+const pad=n=>String(n).padStart(2,'0');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const icon=path=>'<svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+path+'"/></svg>';
+const shuffleIcon=icon('M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2.5 0 3.4-2.2 4.1-3.2M14 9c1-2 2.6-3 4-3h3m-4-4 4 4-4 4');
+const langIcon=icon('M3 5h12M9 3v2m3 0c-1 6-4 9-9 12M5 9c1 3 4 5 7 6m0 6 5-12 5 12m-8-4h6');
+function mix(list){
+ const a=list.slice();
+ for(let i=a.length-1;i>0;--i){
+   const j=Math.floor(Math.random()*(i+1));
+   [a[i],a[j]]=[a[j],a[i]];
+ }
+ if(a[0]===list[0])a.push(a.shift());
+ return a;
+}
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}
+const forced=location.hash.slice(1);
+const state={k:types.includes(forced)?forced:types.includes(saved.k)?saved.k:'W',cn:saved.cn!==false,order:{}};
+state.recall=location.pathname.endsWith('/recall.html')||saved.recall===true;
+if(state.recall)state.cn=true;
+for(const k of types){
+ const all=ids(k),old=saved.order?.[k];
+ state.order[k]=Array.isArray(old)&&old.length===all.length&&all.every(id=>old.includes(id))?old:mix(all);
+}
+function store(){
+ try{localStorage.setItem(key,JSON.stringify(state))}catch{}
+}
+function complete(q){
+ if(q.k==='S')return esc(q.en).replace(esc(q.word),'<strong class="source-word">'+esc(q.word)+'</strong>');
+ let n=0;
+ return esc(q.en).replace(/_+/g,()=>'<mark class="filled">'+esc(q.ans[n++])+'</mark>');
+}
+function heading(q){
+ let lead='<span class="base-word" lang="en">'+esc(q.base||q.word)+'</span>';
+ if(q.k==='S')lead+='<span class="equal" aria-label="近义词">≈</span><mark class="filled" lang="en">'+esc(q.ans[0])+'</mark>';
+ return lead+'<mark class="meaning zh cn-match" lang="zh-CN">'+esc(q.meaning)+'</mark>';
+}
+function alignedChinese(q){
+ let html='',pos=0;
+ for(const phrase of cnTargets[q.id]){
+   const start=q.cn.indexOf(phrase,pos);
+   if(start<0)return esc(q.cn);
+   html+=esc(q.cn.slice(pos,start))+'<mark class="cn-match">'+esc(phrase)+'</mark>';
+   pos=start+phrase.length;
+ }
+ return html+esc(q.cn.slice(pos));
+}
+function cueCard(q,i){
+ const pairs=q.cues.map((cue,n)=>
+  '<div class="translation-pair"><dt class="zh" lang="zh-CN">'+esc(cue)+'</dt>'+
+  '<dd lang="en"><mark class="filled">'+esc(q.ans[n])+'</mark></dd></div>'
+ ).join('');
+ return '<article class="card read-card cue-card" data-qid="'+q.id+'" id="item-'+q.id+'">'+
+  '<span class="read-number">'+pad(i+1)+'</span><dl>'+pairs+'</dl></article>';
+}
+const peekIcon=icon('M2 12S6 5 12 5s10 7 10 7-4 7-10 7S2 12 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0');
+const hideIcon=icon('m3 3 18 18M9 5.6A10 10 0 0 1 12 5c6 0 10 7 10 7s-1 2-3 3.8M6 6.6C3.5 8.6 2 12 2 12s4 7 10 7a10 10 0 0 0 4.9-1.3M10 10a3 3 0 0 0 4 4');
+function fold(id,prompt,answer){
+ return '<div class="recall-part"><button type="button" class="reveal" data-reveal="'+id+'" aria-expanded="false" aria-controls="solution-'+id+'">'+
+   '<span class="prompt-text">'+prompt+'</span><span class="peek">'+peekIcon+'看英文</span></button>'+
+   '<div id="solution-'+id+'" class="solution" hidden>'+answer+'</div></div>';
+}
+function recallCard(q,i){
+ const pair=q.k==='T';
+ let inside;
+ if(pair){
+   inside=q.cues.map((cue,n)=>fold(q.id+'-'+n,esc(cue),
+      '<p class="english" lang="en"><mark class="filled">'+esc(q.ans[n])+'</mark></p>')).join('');
+ }else{
+   const phrase='<span class="recall-meaning">'+esc(q.meaning)+'</span>'+
+     '<span class="translated">'+alignedChinese(q)+'</span>';
+   const original='<p class="read-key" lang="en"><span class="base-word">'+esc(q.base||q.word)+'</span>'+
+     (q.k==='S'?'<span class="equal">≈</span><mark class="filled">'+esc(q.ans[0])+'</mark>':'')+'</p>';
+   inside=fold(q.id,phrase,original+'<p class="english" lang="en">'+complete(q)+'</p>');
+ }
+ return '<article class="card read-card recall-card'+(pair?' recall-translation':'')+'" data-qid="'+q.id+'" id="item-'+q.id+'">'+
+   '<span class="read-number">'+pad(i+1)+'</span><div class="recall-body">'+inside+'</div></article>';
+}
+function line(id,i){
+ const q=items[id];
+ if(state.recall)return recallCard(q,i);
+ if(q.k==='T')return cueCard(q,i);
+ return '<article class="card read-card" data-qid="'+q.id+'" id="item-'+q.id+'">'+
+ '<div class="read-meta"><span class="read-number">'+pad(i+1)+'</span><div class="read-key">'+heading(q)+'</div>'+
+ '<small class="read-origin">Unit '+q.u+'　原题 '+pad(q.o)+'</small></div>'+
+ '<p class="english" lang="en">'+complete(q)+'</p>'+
+ '<p class="translated zh" lang="zh-CN">'+alignedChinese(q)+'</p>'+
+ '<details class="tip zh"><summary>记忆提示</summary><p>'+esc(q.tip)+'</p></details></article>';
+}
+function language(){
+ document.body.classList.toggle('english-only',!state.cn);
+ $('language').innerHTML=langIcon+(state.cn?'隐藏中文':'显示中文');
+ $('language').setAttribute('aria-pressed',String(!state.cn));
+ $('recall').innerHTML=(state.recall?peekIcon:hideIcon)+(state.recall?'显示全部英文':'隐藏英文答案');
+ $('recall').setAttribute('aria-pressed',String(state.recall));
+}
+function draw(keep=false){
+ const k=state.k, order=state.order[k];
+ const next=types[(types.indexOf(k)+1)%types.length];
+ $('tabs').innerHTML=types.map(t=>'<button class="tab" data-kind="'+t+'" aria-pressed="'+(t===k)+'">'+names[t]+'<span class="pill">'+state.order[t].length+'</span></button>').join('')+
+ '<span class="allcount">共 <b>'+Object.keys(items).length+'</b> 题</span>';
+ $('practice').innerHTML='<section class="reading" aria-label="'+names[k]+'，含答案">'+order.map(line).join('')+'</section>'+
+ '<div class="read-bottom"><button class="btn" id="up">回到开头</button><button class="primary" data-kind="'+next+'">继续背'+names[next]+' '+icon('M5 12h14m-5-5 5 5-5 5')+'</button></div>';
+ $('quick').innerHTML='<h2 class="sidehead">'+names[k]+' · '+order.length+' 题</h2><div class="numbers">'+
+ order.map((id,i)=>'<button type="button" class="num" data-jump="'+id+'" aria-label="跳到第 '+(i+1)+' 题">'+(i+1)+'</button>').join('')+
+ '</div><button class="btn" data-kind="'+next+'">继续背'+names[next]+'</button>';
+ language();store();if(!keep)window.scrollTo(0,0);
+ updatePosition();
+}
+function updatePosition(){
+ const cards=document.querySelectorAll('.read-card');
+ const threshold=$('book-header').getBoundingClientRect().bottom+20;
+ let pos=0;
+ for(let i=0;i<cards.length;i++){if(cards[i].getBoundingClientRect().top<=threshold)pos=i;else break}
+ const link=$('quick').querySelectorAll('.num')[pos];
+ if(link&&!link.hasAttribute('aria-current')){
+   $('quick').querySelector('[aria-current]')?.removeAttribute('aria-current');
+   link.setAttribute('aria-current','true');
+ }
+}
+$('actions').innerHTML='<button type="button" class="quiet" id="mix" aria-label="重新打乱">'+shuffleIcon+'<span>打乱</span></button><button id="language" class="btn" type="button"></button><button type="button" id="recall" class="btn"></button>';
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button')||ev.target.closest('.recall-part')?.querySelector('.reveal');
+ if(!b)return;
+ if(b.dataset.reveal){
+   const panel=$(b.getAttribute('aria-controls')),open=panel.hidden;
+   panel.hidden=!open;
+   b.setAttribute('aria-expanded',String(open));
+   b.querySelector('.peek').innerHTML=open?hideIcon+'收起':peekIcon+'看英文';
+   if(open){
+     const bottom=panel.getBoundingClientRect().bottom,top=b.getBoundingClientRect().top;
+     if(bottom>innerHeight-14)window.scrollBy(0,Math.min(bottom-innerHeight+14,Math.max(0,top-$('book-header').getBoundingClientRect().bottom-12)));
+   }
+   updatePosition();return;
+ }
+ if(b.dataset.kind){
+   state.k=b.dataset.kind;
+   if(location.hash)try{history.replaceState(null,'','#'+state.k)}catch{}
+   draw();return;
+ }
+ if(b.dataset.jump){
+   const card=$('item-'+b.dataset.jump);
+   window.scrollBy(0,card.getBoundingClientRect().top-$('book-header').getBoundingClientRect().bottom-14);
+   return;
+ }
+ if(b.id==='up'){window.scrollTo(0,0);return}
+ if(b.id==='mix'){state.order[state.k]=mix(state.order[state.k]);draw();return}
+ if(b.id==='language'||b.id==='recall'){
+   const marker=Array.from(document.querySelectorAll('.read-card')).find(card=>card.getBoundingClientRect().bottom>$('book-header').getBoundingClientRect().bottom+14);
+   const old=marker?.getBoundingClientRect().top;
+   if(b.id==='recall'){state.recall=!state.recall;state.cn=true}
+   else{state.cn=!state.cn;state.recall=false}
+   draw(true);
+   if(marker)window.scrollBy(0,$(marker.id).getBoundingClientRect().top-old);
+   updatePosition();
+ }
+});
+let queued=false;
+window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;updatePosition()})}},{passive:true});
+draw();
+})();
+</script>
+<script>
+(function(){
+  if(!('serviceWorker' in navigator)||!window.isSecureContext||location.protocol==='file:')return;
+  const label=document.getElementById('offline');
+  async function status(){
+    try{
+      const base=new URL('./',location.href).href;
+      const cache=await caches.open('unit-study-82-'+base+'-v6');
+      const pages=await Promise.all(['fill.html','index.html','read.html'].map(name=>cache.match(new URL(name,base).href)));
+      if(pages.every(Boolean)){
+        label.textContent=navigator.onLine?'已保存离线副本，三版都能离线使用':'当前离线，三版都能正常使用';
+      }
+    }catch{}
+  }
+  navigator.serviceWorker.addEventListener('controllerchange',status);
+  window.addEventListener('online',status);
+  window.addEventListener('offline',status);
+  navigator.serviceWorker.register('./worker.js',{scope:'./',updateViaCache:'none'}).then(function(){
+    return navigator.serviceWorker.ready;
+  }).then(status).catch(function(){label.textContent='本次需联网打开，加载后即可答题';});
+})();
+</script>
+</body>
+</html>
