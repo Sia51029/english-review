@@ -1,6 +1,6 @@
 'use strict';
 const base=self.registration.scope;
-const version='unit-study-82-'+base+'-v6';
+const version='unit-study-82-'+base+'-v7';
 const home=new URL('index.html',base).href;
 const typing=new URL('fill.html',base).href;
 const former=new URL('write.html',base).href;
@@ -13,7 +13,7 @@ async function refresh(url) {
   const r=await fetch(url===reading?recall:url,{cache:'no-cache',credentials:'omit'});
   if(!r.ok||r.redirected||!(r.headers.get('Content-Type')||'').includes('text/html'))throw Error('No exercise page');
   const html=await r.clone().text();
-  if(!html.includes('id="deck"')||!html.includes('id="practice"')||
+  if(!html.includes('id="deck"')||!html.includes('id="practice"')||!html.includes('content="unit4-20261229"')||
      !html.includes(expected.get(url))||!html.includes('背诵版')||
      (url===reading?!html.includes('function recallCard('):!html.includes('function translationPractice('))||
      (url===typing&&!html.includes('referenceBank(q,p,r)')))throw Error('Incomplete page');
