@@ -172,7 +172,13 @@ body{font-size:1rem}
 .recall-card .read-number{margin-top:5px}
 .recall-card .reveal{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;min-height:43px;gap:16px;border-radius:8px;-webkit-tap-highlight-color:rgba(17,104,90,.06)}
 .recall-part+.recall-part{margin-top:10px;border-top:1px solid #e2ebe5;padding-top:10px}
-.recall-meaning,.recall-translation .prompt-text{display:block;font-size:17px;font-weight:700;line-height:1.5;color:#154c43}
+.recall-translation .prompt-text{display:block;font-size:17px;font-weight:700;line-height:1.5;color:#154c43}
+.recall-card .in-context,.in-context .prompt-text{display:block;width:100%;min-width:0}
+.in-context .recall-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.in-context .meaning{font-size:16px}
+.in-context .english{display:block;margin:5px 0 6px}
+.in-context .recall-blank{display:inline-block;vertical-align:baseline;color:transparent;border-radius:5px 5px 0 0;background:#eef6f2;box-shadow:inset 0 -2px #679e8d;line-height:1.06;white-space:nowrap;max-width:100%;overflow-wrap:normal;user-select:none}
+.read-key .recall-blank{font:18px/1.08 var(--latin)}
 .recall-card .translated{display:block;margin-top:4px;font-size:16px;color:#314f4b;line-height:1.72}
 .peek{display:inline-flex;align-items:center;gap:6px;color:#146657;background:#f0f7f3;border:1px solid #c4ded1;border-radius:9px;font-size:14px;font-weight:550;min-height:39px;flex:none;justify-content:center;padding:8px 12px}
 .peek .ico{width:16px;height:16px}
@@ -199,7 +205,7 @@ body{font-size:1rem}
  #book-header #actions{gap:4px}
  .read-card.recall-card{padding:12px 14px;gap:9px}
  .recall-card .reveal{gap:10px}
- .recall-card .translated,.recall-meaning,.recall-translation .prompt-text{font-size:15px}
+ .recall-card .translated,.in-context .meaning,.recall-translation .prompt-text{font-size:15px}
  .recall-card .peek{padding:6px 9px;font-size:13px;min-height:37px}
  .recall-card .peek .ico{display:none}
  .recall-card .read-number{margin-top:1px}
@@ -399,14 +405,19 @@ for(const k of types){
 function store(){
  try{localStorage.setItem(key,JSON.stringify(state))}catch{}
 }
-function complete(q){
+function gap(text){
+ return '<span class="recall-blank" role="img" aria-label="空格">'+text+'</span>';
+}
+function complete(q,show=true){
  if(q.k==='S')return esc(q.en).replace(esc(q.word),'<strong class="source-word">'+esc(q.word)+'</strong>');
+ if(!show)return esc(q.en).replace(/_+/g,gap);
  let n=0;
  return esc(q.en).replace(/_+/g,()=>'<mark class="filled">'+esc(q.ans[n++])+'</mark>');
 }
-function heading(q){
- let lead='<span class="base-word" lang="en">'+esc(q.base||q.word)+'</span>';
- if(q.k==='S')lead+='<span class="equal" aria-label="近义词">≈</span><mark class="filled" lang="en">'+esc(q.ans[0])+'</mark>';
+function heading(q,show=true){
+ let lead=show||q.k==='S'?'<span class="base-word" lang="en">'+esc(q.base||q.word)+'</span>':'';
+ if(q.k==='S')lead+='<span class="equal" aria-label="近义词">≈</span>'+
+    (show?'<mark class="filled" lang="en">'+esc(q.ans[0])+'</mark>':gap('________'));
  return lead+'<mark class="meaning zh cn-match" lang="zh-CN">'+esc(q.meaning)+'</mark>';
 }
 function alignedChinese(q){
@@ -434,6 +445,12 @@ function fold(id,prompt,answer){
    '<span class="prompt-text">'+prompt+'</span><span class="peek">'+peekIcon+'看英文</span></button>'+
    '<div id="solution-'+id+'" class="solution" hidden>'+answer+'</div></div>';
 }
+function contextPrompt(q,show=false){
+ return '<span class="recall-top"><span class="read-key">'+heading(q,show)+'</span>'+
+  '<span class="peek">'+(show?hideIcon+'收起':peekIcon+'看答案')+'</span></span>'+
+  '<span class="english" lang="en">'+complete(q,show)+'</span>'+
+  '<span class="translated" lang="zh-CN">'+alignedChinese(q)+'</span>';
+}
 function recallCard(q,i){
  const pair=q.k==='T';
  let inside;
@@ -441,11 +458,8 @@ function recallCard(q,i){
    inside=q.cues.map((cue,n)=>fold(q.id+'-'+n,esc(cue),
       '<p class="english" lang="en"><mark class="filled">'+esc(q.ans[n])+'</mark></p>')).join('');
  }else{
-   const phrase='<span class="recall-meaning">'+esc(q.meaning)+'</span>'+
-     '<span class="translated">'+alignedChinese(q)+'</span>';
-   const original='<p class="read-key" lang="en"><span class="base-word">'+esc(q.base||q.word)+'</span>'+
-     (q.k==='S'?'<span class="equal">≈</span><mark class="filled">'+esc(q.ans[0])+'</mark>':'')+'</p>';
-   inside=fold(q.id,phrase,original+'<p class="english" lang="en">'+complete(q)+'</p>');
+   inside='<button type="button" class="reveal in-context" data-reveal="'+q.id+'" aria-expanded="false">'+
+    '<span class="prompt-text">'+contextPrompt(q)+'</span></button>';
  }
  return '<article class="card read-card recall-card'+(pair?' recall-translation':'')+'" data-qid="'+q.id+'" id="item-'+q.id+'">'+
    '<span class="read-number">'+pad(i+1)+'</span><div class="recall-body">'+inside+'</div></article>';
@@ -465,7 +479,7 @@ function language(){
  document.body.classList.toggle('english-only',!state.cn);
  $('language').innerHTML=langIcon+(state.cn?'隐藏中文':'显示中文');
  $('language').setAttribute('aria-pressed',String(!state.cn));
- $('recall').innerHTML=(state.recall?peekIcon:hideIcon)+(state.recall?'显示全部英文':'隐藏英文答案');
+ $('recall').innerHTML=(state.recall?peekIcon:hideIcon)+(state.recall?(state.k==='T'?'显示全部英文':'显示全部答案'):'隐藏英文答案');
  $('recall').setAttribute('aria-pressed',String(state.recall));
 }
 function draw(keep=false){
@@ -497,12 +511,16 @@ document.addEventListener('click',ev=>{
  const b=ev.target.closest('button')||ev.target.closest('.recall-part')?.querySelector('.reveal');
  if(!b)return;
  if(b.dataset.reveal){
-   const panel=$(b.getAttribute('aria-controls')),open=panel.hidden;
-   panel.hidden=!open;
+   const panel=$(b.getAttribute('aria-controls')),open=b.getAttribute('aria-expanded')!=='true';
    b.setAttribute('aria-expanded',String(open));
-   b.querySelector('.peek').innerHTML=open?hideIcon+'收起':peekIcon+'看英文';
+   if(panel){
+     panel.hidden=!open;
+     b.querySelector('.peek').innerHTML=open?hideIcon+'收起':peekIcon+'看英文';
+   }else{
+     b.querySelector('.prompt-text').innerHTML=contextPrompt(items[b.dataset.reveal],open);
+   }
    if(open){
-     const bottom=panel.getBoundingClientRect().bottom,top=b.getBoundingClientRect().top;
+     const bottom=(panel||b).getBoundingClientRect().bottom,top=b.getBoundingClientRect().top;
      if(bottom>innerHeight-14)window.scrollBy(0,Math.min(bottom-innerHeight+14,Math.max(0,top-$('book-header').getBoundingClientRect().bottom-12)));
    }
    updatePosition();return;
