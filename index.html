@@ -211,7 +211,7 @@ body[data-mode="write"] .footrow .primary{min-height:44px}
   <div class="brand"><svg aria-hidden="true" width="39" height="39" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#12665a"/><path d="M7.5 11.3C11 10 16 11 20 14c4-3 9-4 12.5-2.7v17C28 27 24 28 20 31c-4-3-8-4-12.5-2.7Z" fill="#f6ffed"/><path d="M20 14v17" fill="none" stroke="#12665a" stroke-width="2"/><path d="M23 8.8 29 7v13l-3-1.5-3 3Z" fill="#f3bc50"/></svg>
    <h1>英语复习室</h1><span class="unitcap">第一至第四单元</span>
   </div>
-  <div class="versions" role="group" aria-label="切换练习版本，进度分别保存"><span aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h8M8 11l3 3 10-10"/></svg>点选版</span><a href="./write.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 15-1 6 6-1L21 8l-5-5ZM13.5 5.5l5 5M13 21h8"/></svg>默写版</a></div>
+  <div class="versions" role="group" aria-label="切换练习版本，进度分别保存"><span aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h8M8 11l3 3 10-10"/></svg>点选版</span><a href="./fill.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 15-1 6 6-1L21 8l-5-5ZM13.5 5.5l5 5M13 21h8"/></svg>输入版</a></div>
   <div id="actions" class="row"></div>
  </div>
  <nav class="wrap" id="tabs" aria-label="按题型切换"></nav>
@@ -591,8 +591,8 @@ draw();
   async function status(){
     try{
       const base=new URL('./',location.href).href;
-      const cache=await caches.open('unit-study-82-'+base+'-v2');
-      if(await cache.match(new URL('write.html',base).href)&&await cache.match(new URL('index.html',base).href)){
+      const cache=await caches.open('unit-study-82-'+base+'-v3');
+      if(await cache.match(new URL('fill.html',base).href)&&await cache.match(new URL('index.html',base).href)){
         label.textContent=navigator.onLine?'已保存离线副本，两版都能离线练习':'当前离线，两版都能正常练习';
       }
     }catch{}

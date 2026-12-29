@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#12665a">
 <meta name="robots" content="noindex,nofollow">
-<title>英语复习室 · 默写版 · 第一至第四单元</title>
+<title>英语复习室 · 输入版 · 第一至第四单元</title>
 <style>:root{--bg:#f4f6f2;--ink:#192e30;--sub:#5b6d6d;--dim:#677978;--line:#dfe6e1;--green:#11685a;--deep:#10564c;--mint:#e6f5ed;--bad:#ac4330;--pink:#fff0ea;--mark:#95610b;--gold:#fff4d6;--round:17px;--panel:#fff;--latin:"Cambria","Georgia","Times New Roman",serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC","Noto Sans SC",Arial,sans-serif;font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -161,7 +161,34 @@ body{font-size:1rem}
  .cardhead .ico{display:none}.top{gap:4px}#actions{gap:3px}
  .qtext{font-size:1.1875rem}
 }
-#offline{color:#11685a;font-size:13px;line-height:1.8}#saved{display:flex}footer{align-items:flex-start}.top{display:grid;grid-template-columns:1fr auto 1fr;gap:16px}
+#offline{color:#11685a;font-size:13px;line-height:1.8}#saved{display:flex}footer{align-items:flex-start}.references{padding:12px 18px 16px; margin-bottom:14px}
+.references .cardhead{margin-bottom:8px}
+.references .textbtn{min-height:36px}
+.references .terms{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.references .terms li{flex:1 0 auto;display:flex;align-items:center;justify-content:center;white-space:nowrap;font:500 16px/1.35 "Segoe UI",Arial,sans-serif;padding:5px 11px;background:#ffffffda;border-radius:6px;color:#203d38;border:1px solid transparent}
+.references .terms li.matched{color:#064a39;background:#c6efdd;border-color:#338469;font-weight:650}
+@media(max-width:1040px){
+ .references{padding:10px 14px 14px}
+ .references .terms li{font-size:15px;padding:5px 9px}
+}
+@media(max-height:830px) and (min-width:691px){
+ .references{padding:7px 14px 12px;margin-bottom:12px}
+ .references .terms{gap:5px}.references .terms li{padding:4px 8px;font-size:15px}
+ .references .cardhead{margin-bottom:6px}
+ body[data-mode="write"] .qtext:has(input){padding-top:12px;padding-bottom:17px}
+}
+@media(max-width:610px){
+ .references{padding:6px 9px 10px;margin-bottom:10px}.references .cardhead{margin-bottom:5px}
+ .references .terms{gap:4px}.references .terms li{font-size:14px;padding:4px 6px}
+ .references .textbtn{min-height:38px}
+ .references .bankdesc{font-size:12px}
+}
+@media(max-width:395px){
+ .references .terms li{font-size:13px;padding:3px 5px}.references .textbtn .ico{display:none}
+ .references .bankdesc{font-size:11px}
+}
+
+.top{display:grid;grid-template-columns:1fr auto 1fr;gap:16px}
 #actions{justify-content:flex-end}
 .versions{display:flex;align-items:stretch;gap:3px;border:1px solid #dce8e0;border-radius:13px;padding:3px;background:#f2f6f3}
 .versions a,.versions span{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:7px 16px;color:#51655e;font-weight:600;font-size:14px;text-decoration:none;line-height:1.4;white-space:nowrap;border-radius:10px;touch-action:manipulation}
@@ -211,7 +238,7 @@ body[data-mode="write"] .footrow .primary{min-height:44px}
   <div class="brand"><svg aria-hidden="true" width="39" height="39" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#12665a"/><path d="M7.5 11.3C11 10 16 11 20 14c4-3 9-4 12.5-2.7v17C28 27 24 28 20 31c-4-3-8-4-12.5-2.7Z" fill="#f6ffed"/><path d="M20 14v17" fill="none" stroke="#12665a" stroke-width="2"/><path d="M23 8.8 29 7v13l-3-1.5-3 3Z" fill="#f3bc50"/></svg>
    <h1>英语复习室</h1><span class="unitcap">第一至第四单元</span>
   </div>
-  <div class="versions" role="group" aria-label="切换练习版本，进度分别保存"><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h8M8 11l3 3 10-10"/></svg>点选版</a><span aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 15-1 6 6-1L21 8l-5-5ZM13.5 5.5l5 5M13 21h8"/></svg>默写版</span></div>
+  <div class="versions" role="group" aria-label="切换练习版本，进度分别保存"><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h8M8 11l3 3 10-10"/></svg>点选版</a><span aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 15-1 6 6-1L21 8l-5-5ZM13.5 5.5l5 5M13 21h8"/></svg>输入版</span></div>
   <div id="actions" class="row"></div>
  </div>
  <nav class="wrap" id="tabs" aria-label="按题型切换"></nav>
@@ -231,7 +258,7 @@ body[data-mode="write"] .footrow .primary{min-height:44px}
 <script>(function(){
 'use strict';
 const $=id=>document.getElementById(id);
-const {items,names}=JSON.parse($('deck').textContent);
+const {items,banks,names}=JSON.parse($('deck').textContent);
 names.W='单词填空';
 const kinds=Object.keys(names), ids=k=>Object.keys(items).filter(id=>items[id].k===k);
 const key='eng.all.14.82.write.v1';
@@ -272,7 +299,7 @@ function create(k,list=ids(k),old){
  if(order.length>1 && old && order[0]===old.order[old.at])order.push(order.shift());
  const opts={};
  if(k==='S')for(const id of order)opts[id]=shuffle([0,1,2],old?.opts?.[id]||[0,1,2]);
- return {k,order,opts,at:0,r:{},draft:{},summary:false};
+ return {k,order,opts,at:0,r:{},draft:{},summary:false,bank:banks[k]?shuffle(banks[k],old?.bank||banks[k]):[],sorted:false};
 }
 function fresh(){
  const groups={};
@@ -292,6 +319,12 @@ try{
  if(s?.v===3&&kinds.includes(s.k)&&s.wrong&&kinds.every(k=>valid(s.groups[k],k))&&(!s.review||valid(s.review,s.k,true)))state=s;
 }catch{}
 if(!state)state=fresh();
+// Existing saved attempts predate the visible banks. Keep their order, drafts and results.
+for(const p of [...Object.values(state.groups),state.review]){
+ if(!p||!banks[p.k])continue;
+ if(!Array.isArray(p.bank)||!sameSet(p.bank,banks[p.k]))p.bank=shuffle(banks[p.k]);
+ p.sorted=p.sorted===true;
+}
 const pack=()=>state.review||state.groups[state.k];
 const current=()=>items[pack().order[pack().at]];
 const wrongs=k=>ids(k).filter(id=>!!state.wrong[id]);
@@ -302,7 +335,7 @@ const counts=p=>{
  return {right,wrong,n:p.order.length,done:right+wrong,remain:p.order.length-right-wrong};
 };
 function persist(){
- try{localStorage.setItem(key,JSON.stringify(state));$('saved').innerHTML=svg('done')+'默写版的进度和错题已单独保存在本机'}
+ try{localStorage.setItem(key,JSON.stringify(state));$('saved').innerHTML=svg('done')+'输入版的进度和错题已单独保存在本机'}
  catch{$('saved').textContent='当前浏览器未允许本地存储，关闭页面后进度可能丢失'}
 }
 let chinese=false, clue=false;
@@ -323,13 +356,24 @@ function drawSide(){
   return btn('goto',i+1,'num '+cls,'',asValue(i)+' aria-current="'+(!p.summary&&p.at===i)+'" aria-label="'+desc+'"')
  }).join('');
  const title=state.review?'重练进度':'本轮进度';
- const hint={W:'点句中的空格，填入适合上下文的词形。注意时态和单复数，大小写不影响判分。',P:'在空格里填入完整短语，注意时态和人称。遇到两处空格时，按顺序分开填。',S:'选出与加粗词意思最接近的选项。选项顺序也会变化，记住词义更有用。',T:'可以直接输入英文，也可以先口述再核对。意思相同的不同表达可以自行判定。'}[p.k];
+ const hint={W:'参考上方单词库，在句中输入正确词形。注意时态和单复数，大小写不影响判分。',P:'参考上方短语库，在句中输入合适的形式。注意时态和人称，遇到两处空格要分开填。',S:'选出与加粗词意思最接近的选项。选项顺序也会变化，记住词义更有用。',T:'可以直接输入英文，也可以先口述再核对。意思相同的不同表达可以自行判定。'}[p.k];
  $('sidebar').innerHTML='<div class="card sidebox"><div class="spread"><h2 class="sidehead">'+title+'</h2><div class="fraction"><strong>'+done+'</strong> / '+n+'</div></div>'+
  '<div class="track" role="progressbar" aria-label="'+title+'" aria-valuenow="'+done+'" aria-valuemax="'+n+'"><div style="width:'+right/n*100+'%"></div><div class="neg" style="width:'+wrong/n*100+'%"></div></div>'+
  '<div class="legend"><span><i class="dot ok"></i>答对 '+right+'</span><span><i class="dot no"></i>待练 '+wrong+'</span><span><i class="dot"></i>未答 '+remain+'</span></div>'+
  '<div class="numbers">'+buttons+'</div><div class="sidebuttons">'+btn('catalog','查看本组全部题目','btn','list')+
  (state.review?btn('exit','退出错题重练','quiet',''):btn('retry','重练本组错题'+(w?'（'+w+'）':''),'quiet','redo',asValue(p.k)+(w?'':' disabled')))+
  '</div></div><div class="sidehint"><b>练习方法</b>'+hint+'</div>';
+}
+function referenceBank(q,p,r){
+ if(!banks[q.k])return '';
+ const terms=p.sorted?p.bank.slice().sort((a,b)=>a.localeCompare(b,'en')):p.bank;
+ const words=q.k==='W';
+ const title=words?'单词库':'短语库';
+ const count=words?terms.length+' 个原词':terms.length+' 项，含 5 个干扰项';
+ const list=terms.map(term=>'<li'+(r&&term===q.base?' class="matched"':'')+'>'+esc(term)+'</li>').join('');
+ return '<section class="bank references" aria-label="'+title+'"><div class="cardhead"><div class="row"><h2>'+svg('layers')+title+'</h2><span class="bankdesc">'+count+'</span></div>'+
+  btn('sort',p.sorted?'恢复乱序':'按字母排序','textbtn',p.sorted?'shuffle':'az','aria-pressed="'+p.sorted+'"')+'</div>'+
+  '<ul lang="en" class="terms" role="list">'+list+'</ul></section>';
 }
 function slot(q,i){
  const multi=q.ans.length>1;
@@ -372,7 +416,7 @@ function feedback(q,p,r){
  let model=phrase(q);
  if(q.k==='S')model='ABC'[p.opts[q.id].indexOf(q.opts.indexOf(q.ans[0]))] + '. '+model;
  const needsForm=q.base&&q.base!==model&&r.picked&&spelling(r.picked)===spelling(q.base);
- if(needsForm&&!r.skip)status='词选对了，再看词形';
+ if(needsForm&&!r.skip)status=q.k==='P'?'短语找对了，再看词形':'原词找对了，再看词形';
  let yours='';
  if(!r.skip && r.picked && (!good||r.self)){
    yours='<div class="ex">你的'+(q.k==='T'||r.typed?'填写':'选择')+'　'+esc(r.picked)+'</div>';
@@ -403,7 +447,7 @@ function drawQuestion(){
   btn('next',rightText,(!r&&isText?'btn':'primary'));
  const left=!r?btn('giveup',q.k==='T'?'口述后对照答案':'不会，查看答案','quiet','eye'):
      r.ok===null?'<span class="tiny">自评后计入进度</span>':btn('again','再答一次','quiet','redo');
- $('practice').innerHTML='<section class="question card" aria-label="'+names[q.k]+'第 '+(p.at+1)+' 题">'+
+ $('practice').innerHTML=referenceBank(q,p,r)+'<section class="question card" aria-label="'+names[q.k]+'第 '+(p.at+1)+' 题">'+
  '<div class="qmeta">'+title+'<div class="qtools">'+tools+'</div></div>'+
  '<p lang="en" class="qtext">'+sentence(q,!!r)+'</p>'+
  (chinese||r?'<p class="cn" lang="zh-CN">'+esc(q.cn)+'</p>':'')+
@@ -538,6 +582,15 @@ function act(a,v){
  case 'pick':choose(v);break;
  case 'check':check(false);break;
  case 'giveup':check(true);break;
+ case 'sort':
+    if(banks[q.k]){
+      p.sorted=!p.sorted;
+      const ref=document.querySelector('.references');
+      if(ref)ref.outerHTML=referenceBank(q,p,r);
+      persist();
+      document.querySelector('.references [data-act=sort]')?.focus({preventScroll:true});
+    }
+    break;
  case 'cn':chinese=!chinese;drawQuestion();break;
  case 'hint':clue=!clue;drawQuestion();break;
  case 'again':delete p.r[q.id];delete p.draft[q.id];p.summary=false;resetTemp();draw('top');if(q.base)$('blank0')?.focus();break;
@@ -590,8 +643,8 @@ draw();
   async function status(){
     try{
       const base=new URL('./',location.href).href;
-      const cache=await caches.open('unit-study-82-'+base+'-v2');
-      if(await cache.match(new URL('write.html',base).href)&&await cache.match(new URL('index.html',base).href)){
+      const cache=await caches.open('unit-study-82-'+base+'-v3');
+      if(await cache.match(new URL('fill.html',base).href)&&await cache.match(new URL('index.html',base).href)){
         label.textContent=navigator.onLine?'已保存离线副本，两版都能离线练习':'当前离线，两版都能正常练习';
       }
     }catch{}
